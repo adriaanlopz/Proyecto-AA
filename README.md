@@ -19,7 +19,7 @@ Proyecto de la asignatura de Aprendizaje Automático (UIE). A partir de la encue
 - [x] Revisión pedida en el PC1: objetivos cruzados como predictores → descartados con evidencia (decisión #13)
 - [x] Clasificación modelada → `notebooks/03_modelado_clasificacion.ipynb` y `src/modelado.py`
 - [x] Artefacto final reproducible → `python src/entrenar.py clasificacion` → `artifacts/`
-- [x] API común respondiendo para `clasificacion` → `src/servicio.py`, con 16 pruebas en `tests/`
+- [x] API común respondiendo para las tres líneas → `src/servicio.py`, con 31 pruebas en `tests/`
 - [x] ZIP de entrega con `data/processed/` y artefactos → `python src/empaquetar.py`
 - [x] Regresión modelada y servida → `notebooks/04_modelado_regresion.ipynb` y `python src/entrenar.py regresion`
 - [x] Clusterización modelada y servida → `notebooks/05_clusterizacion.ipynb` y `python src/entrenar.py clusterizacion`
@@ -204,4 +204,4 @@ Cambiando `clasificacion` por `regresion` o `clusterizacion` en el nombre del fi
 - La prevalencia de diabetes (33 %) es artificial por el remuestreo: no admite lecturas epidemiológicas y las probabilidades del clasificador no son poblacionales. Para el uso real habría que corregir el *prior* y reajustar el umbral.
 - Todos los datos son autorreportados (sesgo de recuerdo, deseabilidad social, redondeo de días). Los cuatro tipos de modelo se quedan en ROC-AUC ≈ 0,82–0,83: el techo parece estar en la información disponible, no en el algoritmo.
 - Diseño transversal: las asociaciones no son causales (p. ej. la mala salud percibida es en parte consecuencia de la diabetes).
-- El servicio sigue la plantilla del profesor (`servicio.py`). Falta confirmar con el enunciado ampliado (contrato publicado en S07) qué columnas incluye cada petición y la métrica de la fase competitiva. Si la métrica dependiera de la `clase`, el umbral se ajusta en `modelado.CONFIG_FINAL` sin tocar el modelo.
+- El servicio usa la plantilla del profesor (`servicio.py`) sin cambios y cumple el contrato del enunciado (apartado 4.1): recibe todas las columnas originales, sin preprocesar y con los vacíos como `null`. Queda por confirmar con el profesor la métrica de la fase competitiva; si dependiera de la `clase`, el umbral se ajusta en `modelado.CONFIG_FINAL` sin tocar el modelo.
