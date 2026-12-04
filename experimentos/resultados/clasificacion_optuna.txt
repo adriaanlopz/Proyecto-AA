@@ -1,0 +1,2 @@
+lgbm 0.8276 {'n_estimators': 757, 'learning_rate': 0.007912412145475273, 'num_leaves': 13, 'min_child_samples': 62, 'subsample': 0.8930404211094767, 'colsample_bytree': 0.4811743368319706, 'reg_lambda': 0.06671856286698044}
+cat 0.8276 {'iterations': 1074, 'learning_rate': 0.010487460092941017, 'depth': 5, 'l2_leaf_reg': 39.39733740668194, 'random_strength': 1.054809147941881}

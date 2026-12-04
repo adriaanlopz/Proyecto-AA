@@ -1,0 +1,73 @@
+base {'MAE': 3.6877367182199885, 'RMSE': 7.4882347700439595, 'R²': 0.3681608396712076, 'Media predicha': 4.385143381946863}
+clf 0 3.7122 {'l2_regularization': 0.0315, 'learning_rate': 0.1725, 'max_iter': 206, 'max_leaf_nodes': 11, 'min_samples_leaf': 40}
+clf 1 3.6936 {'l2_regularization': 0.0042, 'learning_rate': 0.016, 'max_iter': 430, 'max_leaf_nodes': 14, 'min_samples_leaf': 107}
+clf 2 3.6926 {'l2_regularization': 0.0216, 'learning_rate': 0.0153, 'max_iter': 230, 'max_leaf_nodes': 25, 'min_samples_leaf': 72}
+clf 3 3.77 {'l2_regularization': 7.5795, 'learning_rate': 0.1211, 'max_iter': 485, 'max_leaf_nodes': 31, 'min_samples_leaf': 40}
+clf 4 3.7255 {'l2_regularization': 0.2951, 'learning_rate': 0.0625, 'max_iter': 352, 'max_leaf_nodes': 15, 'min_samples_leaf': 108}
+clf 5 3.7743 {'l2_regularization': 0.0146, 'learning_rate': 0.0625, 'max_iter': 781, 'max_leaf_nodes': 31, 'min_samples_leaf': 34}
+clf 6 3.7599 {'l2_regularization': 0.0667, 'learning_rate': 0.1051, 'max_iter': 662, 'max_leaf_nodes': 15, 'min_samples_leaf': 74}
+clf 7 3.7296 {'l2_regularization': 8.5689, 'learning_rate': 0.0405, 'max_iter': 584, 'max_leaf_nodes': 22, 'min_samples_leaf': 154}
+clf 8 3.7012 {'l2_regularization': 0.0048, 'learning_rate': 0.0122, 'max_iter': 487, 'max_leaf_nodes': 28, 'min_samples_leaf': 79}
+clf 9 3.7067 {'l2_regularization': 0.1791, 'learning_rate': 0.0317, 'max_iter': 445, 'max_leaf_nodes': 24, 'min_samples_leaf': 149}
+clf 10 3.6934 {'l2_regularization': 0.5457, 'learning_rate': 0.0374, 'max_iter': 554, 'max_leaf_nodes': 15, 'min_samples_leaf': 27}
+clf 11 3.7626 {'l2_regularization': 0.0014, 'learning_rate': 0.1524, 'max_iter': 661, 'max_leaf_nodes': 11, 'min_samples_leaf': 151}
+clf 12 3.6963 {'l2_regularization': 0.0177, 'learning_rate': 0.0475, 'max_iter': 205, 'max_leaf_nodes': 7, 'min_samples_leaf': 73}
+clf 13 3.7141 {'l2_regularization': 0.0013, 'learning_rate': 0.1247, 'max_iter': 655, 'max_leaf_nodes': 5, 'min_samples_leaf': 33}
+clf 14 3.7251 {'l2_regularization': 0.8111, 'learning_rate': 0.0266, 'max_iter': 561, 'max_leaf_nodes': 26, 'min_samples_leaf': 59}
+clf 15 3.726 {'l2_regularization': 2.3886, 'learning_rate': 0.0938, 'max_iter': 152, 'max_leaf_nodes': 27, 'min_samples_leaf': 173}
+clf 16 3.7075 {'l2_regularization': 7.2614, 'learning_rate': 0.0616, 'max_iter': 592, 'max_leaf_nodes': 12, 'min_samples_leaf': 176}
+clf 17 3.7029 {'l2_regularization': 1.6173, 'learning_rate': 0.0125, 'max_iter': 620, 'max_leaf_nodes': 27, 'min_samples_leaf': 148}
+clf 18 3.6922 {'l2_regularization': 0.0062, 'learning_rate': 0.0102, 'max_iter': 238, 'max_leaf_nodes': 22, 'min_samples_leaf': 100}
+clf 19 3.7276 {'l2_regularization': 0.7004, 'learning_rate': 0.1067, 'max_iter': 478, 'max_leaf_nodes': 8, 'min_samples_leaf': 60}
+clf 20 3.72 {'l2_regularization': 4.5692, 'learning_rate': 0.1276, 'max_iter': 132, 'max_leaf_nodes': 19, 'min_samples_leaf': 170}
+clf 21 3.7322 {'l2_regularization': 0.4735, 'learning_rate': 0.0735, 'max_iter': 783, 'max_leaf_nodes': 11, 'min_samples_leaf': 54}
+clf 22 3.6978 {'l2_regularization': 0.0774, 'learning_rate': 0.0143, 'max_iter': 561, 'max_leaf_nodes': 6, 'min_samples_leaf': 20}
+clf 23 3.6968 {'l2_regularization': 0.7708, 'learning_rate': 0.0203, 'max_iter': 497, 'max_leaf_nodes': 10, 'min_samples_leaf': 46}
+clf 24 3.7402 {'l2_regularization': 0.1233, 'learning_rate': 0.036, 'max_iter': 653, 'max_leaf_nodes': 31, 'min_samples_leaf': 198}
+clf 25 3.7033 {'l2_regularization': 0.0013, 'learning_rate': 0.0673, 'max_iter': 663, 'max_leaf_nodes': 7, 'min_samples_leaf': 170}
+clf 26 3.6901 {'l2_regularization': 0.2616, 'learning_rate': 0.0504, 'max_iter': 640, 'max_leaf_nodes': 7, 'min_samples_leaf': 32}
+clf 27 3.69 {'l2_regularization': 0.002, 'learning_rate': 0.0238, 'max_iter': 185, 'max_leaf_nodes': 31, 'min_samples_leaf': 85}
+clf 28 3.7204 {'l2_regularization': 0.3144, 'learning_rate': 0.0242, 'max_iter': 745, 'max_leaf_nodes': 31, 'min_samples_leaf': 47}
+clf 29 3.721 {'l2_regularization': 0.0075, 'learning_rate': 0.0348, 'max_iter': 430, 'max_leaf_nodes': 29, 'min_samples_leaf': 111}
+reg 0 3.7555 {'l2_regularization': 0.0029, 'learning_rate': 0.062, 'max_iter': 377, 'max_leaf_nodes': 30, 'min_samples_leaf': 36}
+reg 1 3.7358 {'l2_regularization': 0.0049, 'learning_rate': 0.1135, 'max_iter': 514, 'max_leaf_nodes': 27, 'min_samples_leaf': 84}
+reg 2 3.7134 {'l2_regularization': 0.0013, 'learning_rate': 0.0901, 'max_iter': 559, 'max_leaf_nodes': 29, 'min_samples_leaf': 131}
+reg 3 3.7086 {'l2_regularization': 0.0104, 'learning_rate': 0.0119, 'max_iter': 232, 'max_leaf_nodes': 8, 'min_samples_leaf': 137}
+reg 4 3.7003 {'l2_regularization': 0.2106, 'learning_rate': 0.0166, 'max_iter': 132, 'max_leaf_nodes': 14, 'min_samples_leaf': 80}
+reg 5 3.7027 {'l2_regularization': 2.4875, 'learning_rate': 0.1836, 'max_iter': 476, 'max_leaf_nodes': 13, 'min_samples_leaf': 155}
+reg 6 3.7444 {'l2_regularization': 0.4774, 'learning_rate': 0.0128, 'max_iter': 281, 'max_leaf_nodes': 4, 'min_samples_leaf': 23}
+reg 7 3.691 {'l2_regularization': 1.563, 'learning_rate': 0.0271, 'max_iter': 513, 'max_leaf_nodes': 20, 'min_samples_leaf': 138}
+reg 8 3.6995 {'l2_regularization': 0.0799, 'learning_rate': 0.0673, 'max_iter': 633, 'max_leaf_nodes': 12, 'min_samples_leaf': 94}
+reg 9 3.6973 {'l2_regularization': 3.142, 'learning_rate': 0.1792, 'max_iter': 673, 'max_leaf_nodes': 7, 'min_samples_leaf': 138}
+reg 10 3.7306 {'l2_regularization': 0.0053, 'learning_rate': 0.1738, 'max_iter': 152, 'max_leaf_nodes': 22, 'min_samples_leaf': 43}
+reg 11 3.6853 {'l2_regularization': 0.2729, 'learning_rate': 0.0221, 'max_iter': 407, 'max_leaf_nodes': 10, 'min_samples_leaf': 145}
+reg 12 3.704 {'l2_regularization': 3.8636, 'learning_rate': 0.0186, 'max_iter': 626, 'max_leaf_nodes': 23, 'min_samples_leaf': 105}
+reg 13 3.7087 {'l2_regularization': 0.1348, 'learning_rate': 0.0252, 'max_iter': 313, 'max_leaf_nodes': 31, 'min_samples_leaf': 62}
+reg 14 3.7038 {'l2_regularization': 0.0442, 'learning_rate': 0.0883, 'max_iter': 208, 'max_leaf_nodes': 18, 'min_samples_leaf': 83}
+reg 15 3.7089 {'l2_regularization': 0.0557, 'learning_rate': 0.1022, 'max_iter': 599, 'max_leaf_nodes': 5, 'min_samples_leaf': 25}
+reg 16 3.7029 {'l2_regularization': 0.0063, 'learning_rate': 0.1085, 'max_iter': 685, 'max_leaf_nodes': 8, 'min_samples_leaf': 194}
+reg 17 3.6996 {'l2_regularization': 0.0158, 'learning_rate': 0.0154, 'max_iter': 187, 'max_leaf_nodes': 29, 'min_samples_leaf': 105}
+reg 18 3.7353 {'l2_regularization': 0.0094, 'learning_rate': 0.0582, 'max_iter': 264, 'max_leaf_nodes': 31, 'min_samples_leaf': 38}
+reg 19 3.7271 {'l2_regularization': 0.2089, 'learning_rate': 0.149, 'max_iter': 735, 'max_leaf_nodes': 28, 'min_samples_leaf': 128}
+reg 20 3.7006 {'l2_regularization': 3.9691, 'learning_rate': 0.0181, 'max_iter': 718, 'max_leaf_nodes': 28, 'min_samples_leaf': 106}
+reg 21 3.713 {'l2_regularization': 0.0499, 'learning_rate': 0.0477, 'max_iter': 608, 'max_leaf_nodes': 7, 'min_samples_leaf': 101}
+reg 22 3.6847 {'l2_regularization': 0.0018, 'learning_rate': 0.0551, 'max_iter': 133, 'max_leaf_nodes': 31, 'min_samples_leaf': 178}
+reg 23 3.6977 {'l2_regularization': 1.5173, 'learning_rate': 0.0129, 'max_iter': 455, 'max_leaf_nodes': 24, 'min_samples_leaf': 46}
+reg 24 3.7038 {'l2_regularization': 0.0055, 'learning_rate': 0.0368, 'max_iter': 262, 'max_leaf_nodes': 27, 'min_samples_leaf': 99}
+reg 25 3.6867 {'l2_regularization': 0.0593, 'learning_rate': 0.0635, 'max_iter': 462, 'max_leaf_nodes': 13, 'min_samples_leaf': 32}
+reg 26 3.6923 {'l2_regularization': 1.019, 'learning_rate': 0.0853, 'max_iter': 322, 'max_leaf_nodes': 20, 'min_samples_leaf': 176}
+reg 27 3.707 {'l2_regularization': 0.0073, 'learning_rate': 0.1505, 'max_iter': 362, 'max_leaf_nodes': 11, 'min_samples_leaf': 140}
+reg 28 3.695 {'l2_regularization': 2.0694, 'learning_rate': 0.0326, 'max_iter': 749, 'max_leaf_nodes': 15, 'min_samples_leaf': 173}
+reg 29 3.6956 {'l2_regularization': 0.5978, 'learning_rate': 0.0427, 'max_iter': 143, 'max_leaf_nodes': 23, 'min_samples_leaf': 100}
+minutos 14.2
+            fase       MAE      RMSE        R²  Media predicha                                                                                                                     clf                                                                                                                     reg
+53      regresor  3.684689  7.518639  0.362935        4.457664                                                                                                                      {}  {'l2_regularization': 0.0018, 'learning_rate': 0.0551, 'max_iter': 133, 'max_leaf_nodes': 31, 'min_samples_leaf': 178}
+42      regresor  3.685251  7.519823  0.362773        4.473817                                                                                                                      {}  {'l2_regularization': 0.2729, 'learning_rate': 0.0221, 'max_iter': 407, 'max_leaf_nodes': 10, 'min_samples_leaf': 145}
+56      regresor  3.686718  7.488518  0.368075        4.339417                                                                                                                      {}   {'l2_regularization': 0.0593, 'learning_rate': 0.0635, 'max_iter': 462, 'max_leaf_nodes': 13, 'min_samples_leaf': 32}
+0           base  3.687737  7.488235  0.368161        4.385143                                                                                                                      {}                                                                                                                      {}
+28  clasificador  3.690008  7.484855  0.368726        4.370498    {'l2_regularization': 0.002, 'learning_rate': 0.0238, 'max_iter': 185, 'max_leaf_nodes': 31, 'min_samples_leaf': 85}                                                                                                                      {}
+27  clasificador  3.690073  7.504340  0.365433        4.352950    {'l2_regularization': 0.2616, 'learning_rate': 0.0504, 'max_iter': 640, 'max_leaf_nodes': 7, 'min_samples_leaf': 32}                                                                                                                      {}
+38      regresor  3.690970  7.559299  0.356075        4.480781                                                                                                                      {}   {'l2_regularization': 1.563, 'learning_rate': 0.0271, 'max_iter': 513, 'max_leaf_nodes': 20, 'min_samples_leaf': 138}
+19  clasificador  3.692172  7.523276  0.362213        4.340781  {'l2_regularization': 0.0062, 'learning_rate': 0.0102, 'max_iter': 238, 'max_leaf_nodes': 22, 'min_samples_leaf': 100}                                                                                                                      {}
+57      regresor  3.692292  7.559830  0.355980        4.478066                                                                                                                      {}   {'l2_regularization': 1.019, 'learning_rate': 0.0853, 'max_iter': 322, 'max_leaf_nodes': 20, 'min_samples_leaf': 176}
+3   clasificador  3.692551  7.508211  0.364775        4.369074   {'l2_regularization': 0.0216, 'learning_rate': 0.0153, 'max_iter': 230, 'max_leaf_nodes': 25, 'min_samples_leaf': 72}                                                                                                                      {}

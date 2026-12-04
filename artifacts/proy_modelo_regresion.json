@@ -1,7 +1,7 @@
 {
   "linea": "regresion",
   "modelo_version": "1.0.0",
-  "entrenado": "2026-11-12T22:58:56+00:00",
+  "entrenado": "2026-12-04T16:19:28+00:00",
   "n_entrenamiento": 12750,
   "media_entrenamiento": 4.9798,
   "columnas_entrada": [
@@ -25,19 +25,17 @@
     "sexo"
   ],
   "configuracion": {
-    "estimador": "dos_partes",
-    "umbral": 0.5,
-    "params_clasificador": {},
-    "params_regresor": {}
+    "estimador": "mediana_umbrales",
+    "nivel": 0.5,
+    "params_clasificador": {}
   },
   "evaluacion_notebook": {
     "linea": "regresion",
-    "modelo": "Dos partes (mediana)",
+    "modelo": "Mediana por umbrales",
     "config": {
-      "estimador": "dos_partes",
-      "umbral": 0.5,
-      "params_clasificador": {},
-      "params_regresor": {}
+      "estimador": "mediana_umbrales",
+      "nivel": 0.5,
+      "params_clasificador": {}
     },
     "columnas_entrada": [
       "imc",
@@ -60,9 +58,17 @@
       "sexo"
     ],
     "cv_repetida_5x5": {
-      "MAE": 3.6967,
-      "RMSE": 7.4803,
-      "R²": 0.3692
+      "MAE": 3.4816,
+      "RMSE": 7.6667,
+      "R²": 0.3373
+    },
+    "alternativa_dos_partes": {
+      "modelo": "Dos partes (mediana)",
+      "cv_repetida_5x5": {
+        "MAE": 3.6967,
+        "RMSE": 7.4803,
+        "R²": 0.3692
+      }
     },
     "alternativa_media": {
       "modelo": "Boosting Poisson ajustado",
@@ -81,39 +87,39 @@
     },
     "test": {
       "MAE": {
-        "valor": 3.7164,
-        "IC inf.": 3.4379,
-        "IC sup.": 3.9722
+        "valor": 3.5357,
+        "IC inf.": 3.2525,
+        "IC sup.": 3.8055
       },
       "RMSE": {
-        "valor": 7.6439,
-        "IC inf.": 7.2042,
-        "IC sup.": 8.0676
+        "valor": 7.872,
+        "IC inf.": 7.4198,
+        "IC sup.": 8.3051
       },
       "R²": {
-        "valor": 0.3459,
-        "IC inf.": 0.2778,
-        "IC sup.": 0.4134
+        "valor": 0.3063,
+        "IC inf.": 0.2418,
+        "IC sup.": 0.3758
       },
       "MAE (0 días)": {
-        "valor": 1.2679,
-        "IC inf.": 1.0568,
-        "IC sup.": 1.5001
+        "valor": 0.6612,
+        "IC inf.": 0.5104,
+        "IC sup.": 0.824
       },
       "MAE (1-29 días)": {
-        "valor": 5.9659,
-        "IC inf.": 5.5461,
-        "IC sup.": 6.3831
+        "valor": 5.8269,
+        "IC inf.": 5.3646,
+        "IC sup.": 6.253
       },
       "MAE (30 días)": {
-        "valor": 12.2228,
-        "IC inf.": 10.73,
-        "IC sup.": 13.7174
+        "valor": 14.6597,
+        "IC inf.": 13.0475,
+        "IC sup.": 16.3313
       },
       "Media predicha": {
-        "valor": 4.4275,
-        "IC inf.": 4.0978,
-        "IC sup.": 4.7397
+        "valor": 3.2929,
+        "IC inf.": 2.9914,
+        "IC sup.": 3.5836
       }
     }
   },

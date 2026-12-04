@@ -1,0 +1,47 @@
+pliegue 0 {'actual': 0.8373, 'logistica': 0.8358, 'hgb': 0.8367, 'catboost': 0.8257, 'lightgbm': 0.8339, 'xgboost': 0.835}
+pliegue 1 {'actual': 0.8357, 'logistica': 0.8323, 'hgb': 0.8375, 'catboost': 0.8292, 'lightgbm': 0.837, 'xgboost': 0.8363}
+pliegue 2 {'actual': 0.8435, 'logistica': 0.8433, 'hgb': 0.8412, 'catboost': 0.8293, 'lightgbm': 0.8377, 'xgboost': 0.8398}
+pliegue 3 {'actual': 0.8112, 'logistica': 0.8099, 'hgb': 0.8097, 'catboost': 0.7977, 'lightgbm': 0.8091, 'xgboost': 0.8102}
+pliegue 4 {'actual': 0.8105, 'logistica': 0.809, 'hgb': 0.8095, 'catboost': 0.8009, 'lightgbm': 0.8067, 'xgboost': 0.8089}
+pliegue 5 {'actual': 0.8206, 'logistica': 0.8191, 'hgb': 0.8197, 'catboost': 0.8127, 'lightgbm': 0.8188, 'xgboost': 0.8196}
+pliegue 6 {'actual': 0.8443, 'logistica': 0.8433, 'hgb': 0.8428, 'catboost': 0.8387, 'lightgbm': 0.8411, 'xgboost': 0.8425}
+pliegue 7 {'actual': 0.8244, 'logistica': 0.8239, 'hgb': 0.8226, 'catboost': 0.8073, 'lightgbm': 0.8154, 'xgboost': 0.8194}
+pliegue 8 {'actual': 0.8104, 'logistica': 0.8095, 'hgb': 0.8094, 'catboost': 0.8012, 'lightgbm': 0.8091, 'xgboost': 0.8098}
+pliegue 9 {'actual': 0.8354, 'logistica': 0.8359, 'hgb': 0.8322, 'catboost': 0.8243, 'lightgbm': 0.8286, 'xgboost': 0.8304}
+pliegue 10 {'actual': 0.8284, 'logistica': 0.8268, 'hgb': 0.8276, 'catboost': 0.8191, 'lightgbm': 0.8249, 'xgboost': 0.8282}
+pliegue 11 {'actual': 0.826, 'logistica': 0.8243, 'hgb': 0.8256, 'catboost': 0.8146, 'lightgbm': 0.8228, 'xgboost': 0.8228}
+pliegue 12 {'actual': 0.8299, 'logistica': 0.8297, 'hgb': 0.8275, 'catboost': 0.82, 'lightgbm': 0.8266, 'xgboost': 0.8274}
+pliegue 13 {'actual': 0.8347, 'logistica': 0.8328, 'hgb': 0.8341, 'catboost': 0.8206, 'lightgbm': 0.8294, 'xgboost': 0.8312}
+pliegue 14 {'actual': 0.8167, 'logistica': 0.8142, 'hgb': 0.8168, 'catboost': 0.8077, 'lightgbm': 0.8155, 'xgboost': 0.8159}
+pliegue 15 {'actual': 0.8259, 'logistica': 0.8249, 'hgb': 0.8246, 'catboost': 0.8179, 'lightgbm': 0.8216, 'xgboost': 0.8248}
+pliegue 16 {'actual': 0.8362, 'logistica': 0.833, 'hgb': 0.8369, 'catboost': 0.8323, 'lightgbm': 0.8362, 'xgboost': 0.8368}
+pliegue 17 {'actual': 0.8335, 'logistica': 0.8325, 'hgb': 0.8321, 'catboost': 0.8235, 'lightgbm': 0.8301, 'xgboost': 0.8324}
+pliegue 18 {'actual': 0.821, 'logistica': 0.821, 'hgb': 0.8193, 'catboost': 0.8131, 'lightgbm': 0.8187, 'xgboost': 0.8197}
+pliegue 19 {'actual': 0.8263, 'logistica': 0.8236, 'hgb': 0.8265, 'catboost': 0.8161, 'lightgbm': 0.8234, 'xgboost': 0.8253}
+pliegue 20 {'actual': 0.8345, 'logistica': 0.8337, 'hgb': 0.8329, 'catboost': 0.8247, 'lightgbm': 0.8308, 'xgboost': 0.8314}
+pliegue 21 {'actual': 0.8376, 'logistica': 0.836, 'hgb': 0.8368, 'catboost': 0.8242, 'lightgbm': 0.8343, 'xgboost': 0.8354}
+pliegue 22 {'actual': 0.8092, 'logistica': 0.8079, 'hgb': 0.8076, 'catboost': 0.8023, 'lightgbm': 0.8047, 'xgboost': 0.8083}
+pliegue 23 {'actual': 0.8309, 'logistica': 0.8288, 'hgb': 0.8309, 'catboost': 0.8209, 'lightgbm': 0.8293, 'xgboost': 0.8312}
+pliegue 24 {'actual': 0.8233, 'logistica': 0.8224, 'hgb': 0.8218, 'catboost': 0.8105, 'lightgbm': 0.8183, 'xgboost': 0.8208}
+actual 0.8275
+                                   modelo    AUC     dif  gana  de
+                logistica + hgb + xgboost 0.8276  0.0001    16  25
+                      logistica + xgboost 0.8276  0.0001    12  25
+                          logistica + hgb 0.8275  0.0000     0  25
+               logistica + hgb + lightgbm 0.8274 -0.0001     9  25
+     logistica + hgb + lightgbm + xgboost 0.8272 -0.0003     9  25
+                     logistica + lightgbm 0.8272 -0.0003     8  25
+           logistica + lightgbm + xgboost 0.8271 -0.0004     7  25
+                            hgb + xgboost 0.8267 -0.0008     6  25
+     logistica + hgb + catboost + xgboost 0.8266 -0.0009     3  25
+                                      hgb 0.8265 -0.0010     5  25
+               logistica + hgb + catboost 0.8265 -0.0010     2  25
+    logistica + hgb + catboost + lightgbm 0.8263 -0.0012     2  25
+                 hgb + lightgbm + xgboost 0.8262 -0.0013     4  25
+                                logistica 0.8261 -0.0014     1  25
+                           hgb + lightgbm 0.8261 -0.0014     4  25
+           logistica + catboost + xgboost 0.8260 -0.0015     1  25
+logistica + catboost + lightgbm + xgboost 0.8259 -0.0016     2  25
+                                  xgboost 0.8258 -0.0018     3  25
+          logistica + catboost + lightgbm 0.8256 -0.0019     1  25
+                     logistica + catboost 0.8252 -0.0023     1  25

@@ -1,0 +1,11 @@
+LightGBM L1 directo 3.4785 por pliegue: [3.677, 3.431, 3.554, 3.32, 3.411] 10s
+CatBoost MAE directo 3.6057 por pliegue: [3.81, 3.57, 3.678, 3.446, 3.526] 19s
+Mediana por umbrales (LightGBM) 3.4885 por pliegue: [3.646, 3.516, 3.53, 3.34, 3.411] 81s
+Mediana multiclase (LightGBM) 3.4809 por pliegue: [3.631, 3.513, 3.507, 3.322, 3.431] 39s
+Mediana multiclase (CatBoost) 3.4898 por pliegue: [3.635, 3.543, 3.512, 3.335, 3.425] 77s
+                                   MAE   RMSE     R²  MAE (0 días)  MAE (1-29 días)  MAE (30 días)  Media predicha  segundos
+LightGBM L1 directo              3.479  7.557  0.356         0.740            5.700         13.956           3.310    10.098
+CatBoost MAE directo             3.606  7.513  0.364         0.893            5.576         14.728           3.385    19.043
+Mediana por umbrales (LightGBM)  3.489  7.676  0.336         0.705            5.915         13.590           3.364    81.385
+Mediana multiclase (LightGBM)    3.481  7.715  0.329         0.697            5.950         13.443           3.358    38.847
+Mediana multiclase (CatBoost)    3.490  7.731  0.326         0.710            5.988         13.333           3.402    77.032
