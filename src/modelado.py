@@ -313,6 +313,42 @@ class DosPartes(BaseEstimator, RegressorMixin):
         return np.where(prob >= self.umbral, dias, 0.0)
 
 
+class MedianaPorUmbrales(BaseEstimator, RegressorMixin):
+    """Mediana de la distribución de días estimada con un clasificador por umbral.
+
+    Para cada umbral t (0, 1, …, 29) un clasificador estima P(días > t). La curva se
+    fuerza a ser no creciente y se predice el primer valor en el que baja de 0,5: la
+    mediana de toda la distribución del paciente, ceros incluidos, que es lo que
+    minimiza el error absoluto. El modelo de dos partes predecía la mediana solo de
+    los días positivos.
+    """
+
+    def __init__(self, clasificador: Any, umbrales: tuple = tuple(range(DIAS_MAX)), nivel: float = 0.5):
+        self.clasificador = clasificador
+        self.umbrales = umbrales
+        self.nivel = nivel
+
+    def fit(self, X, y):
+        y = np.asarray(y, dtype=float)
+        self.umbrales_ = [t for t in self.umbrales if 0 < (y > t).mean() < 1]
+        self.clasificadores_ = [clone(self.clasificador).fit(X, (y > t).astype(int)) for t in self.umbrales_]
+        return self
+
+    def prob_supera(self, X) -> np.ndarray:
+        """P(días > t) para cada umbral (columnas), no creciente en t."""
+        P = np.column_stack([c.predict_proba(X)[:, 1] for c in self.clasificadores_])
+        return np.minimum.accumulate(P, axis=1)
+
+    def predict(self, X):
+        k = (self.prob_supera(X) > 1 - self.nivel).sum(axis=1)
+        valores = np.asarray(list(self.umbrales_) + [DIAS_MAX], dtype=float)
+        return valores[k]
+
+
+def mediana_umbrales(params_clasificador: dict | None = None, nivel: float = 0.5) -> MedianaPorUmbrales:
+    return MedianaPorUmbrales(gradient_boosting(**(params_clasificador or {})), nivel=nivel)
+
+
 def boosting_regresion(perdida: str = "poisson", **params: Any) -> HistGradientBoostingRegressor:
     base = dict(
         learning_rate=0.05,
@@ -462,10 +498,10 @@ CONFIG_FINAL: dict[str, dict[str, Any]] = {
         "umbral": 0.35,
     },
     "regresion": {
-        "estimador": "dos_partes",
-        "umbral": 0.5,
+        # Mediana de toda la distribución (notebook 04, sección 5.2): gana al modelo de dos partes en 25/25 particiones
+        "estimador": "mediana_umbrales",
+        "nivel": 0.5,
         "params_clasificador": {},
-        "params_regresor": {},
     },
     "clustering": {
         "estimador": "kmeans",
@@ -484,7 +520,9 @@ def construir_final(linea: str) -> Pipeline:
             raise ValueError(f"Estimador desconocido en CONFIG_FINAL: {cfg['estimador']!r}")
         return construir_clustering(kmeans(cfg["k"]))
     if linea == "regresion":
-        if cfg["estimador"] == "dos_partes":
+        if cfg["estimador"] == "mediana_umbrales":
+            estimador = mediana_umbrales(cfg["params_clasificador"], cfg["nivel"])
+        elif cfg["estimador"] == "dos_partes":
             estimador = dos_partes(cfg["umbral"], cfg["params_clasificador"], cfg["params_regresor"])
         elif cfg["estimador"] == "boosting_poisson":
             estimador = boosting_regresion("poisson", **cfg["params_regresor"])

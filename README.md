@@ -42,17 +42,17 @@ Detecta 644 de los 848 diabéticos de test. Uno de cada 1,7 pacientes citados es
 
 ## Resultados: regresión (`dias_salud_fisica_mala`)
 
-Modelo: **dos partes** (*hurdle*). Un *gradient boosting* estima la probabilidad de tener algún día de mala salud física; si es de 0,5 o más, otro *gradient boosting* predice la mediana de los días; si no, predice 0. Predicciones recortadas a [0, 30].
+Modelo: **mediana por umbrales**. Para cada umbral t = 0, 1, …, 29 un *gradient boosting* estima la probabilidad de tener más de t días de mala salud física; la predicción es la **mediana de esa distribución**, el primer t en el que la probabilidad baja de 0,5. La mediana es el valor que minimiza el error absoluto, la métrica de la fase competitiva (MAE, confirmada por el profesor el 03/12/2026).
 
 | | CV repetida 5 × 5 | Test (n = 2 550) · IC 95 % | Dummy mediana (0) | Dummy media |
 |---|---|---|---|---|
-| MAE (días) | 3,70 | **3,72** [3,44–3,97] | 5,00 | 6,86 |
-| RMSE (días) | 7,48 | 7,64 [7,20–8,07] | 10,69 | 9,45 |
-| R² | 0,37 | 0,35 [0,28–0,41] | −0,28 | 0,00 |
+| MAE (días) | 3,48 | **3,54** [3,25–3,81] | 5,00 | 6,86 |
+| RMSE (días) | 7,67 | 7,87 [7,42–8,31] | 10,69 | 9,45 |
+| R² | 0,34 | 0,31 [0,24–0,38] | −0,28 | 0,00 |
 
-Mejora un 26 % el MAE de la mejor referencia. Las variables que más pesan son la salud percibida, la dificultad para caminar, los días de mala salud mental y la edad. Detalle completo y figuras 29–31 en el notebook 04.
+Mejora un 29 % el MAE de la mejor referencia. Las variables que más pesan son la salud percibida, los días de mala salud mental y la dificultad para caminar. Detalle completo y figuras 29–31 en el notebook 04.
 
-**Decisión del equipo: dos partes (mediana).** El MAE premia predecir 0 (60 % de ceros). El modelo de la media (boosting de Poisson) tiene peor MAE (4,28) pero mejor RMSE (6,96) y R² (0,46), y acierta el total de días (el de dos partes lo subestima un 12 %). Se preguntará al profesor la métrica de la fase competitiva; si fuera el RMSE, cambiar de modelo es una línea en `modelado.CONFIG_FINAL`.
+**Evolución del modelo.** En el punto de control 2 se servía un modelo de **dos partes** (¿tendrá algún día malo? y, si es probable, la mediana de sus días): MAE 3,70 en CV y 3,72 en test. Ese modelo predice la mediana de los días **positivos**, pero lo que minimiza el MAE es la mediana de **toda** la distribución, ceros incluidos. La mediana por umbrales la estima directamente y gana en las 25 particiones de la CV 5 × 5 (−0,22 días). Casi toda la mejora está en los pacientes con 0 días, cuyo error baja a la mitad. El precio: predice el día típico de cada paciente, no el total esperado, así que la media predicha (3,3 días) queda por debajo de la real (5,0). Para estimar la carga total de una población sería mejor el modelo de la media (boosting de Poisson, parámetros en `reports/metricas_regresion.json`). Los intentos descartados están en [`experimentos/`](experimentos/README.md).
 
 ## Resultados: clusterización (perfiles de paciente)
 
@@ -102,7 +102,8 @@ Proyecto/
 │   ├── metricas_regresion.json     métricas de CV y test (las genera el notebook 04)
 │   └── metricas_clustering.json    métricas y perfiles de los grupos (los genera el notebook 05)
 ├── tests/                          pruebas del contrato de la API (las tres líneas)
-└── ejemplos_api/peticion_<linea>.json     peticiones de demostración de las tres líneas (5 pacientes ficticios)
+├── ejemplos_api/peticion_<linea>.json     peticiones de demostración de las tres líneas (5 pacientes ficticios)
+└── experimentos/                   intentos de mejora de la entrega final, con sus resultados (dependencias aparte)
 ```
 
 ## Cómo reproducir
@@ -194,14 +195,17 @@ Cambiando `clasificacion` por `regresion` o `clusterizacion` en el nombre del fi
 | 21 | En el PC1 el ZIP llegó sin `data/processed/` ni artefactos | `src/empaquetar.py` los incluye explícitamente y falla si falta algún bloque |
 | 22 | Regresión: el boosting con error absoluto predice 0 a todos; los modelos de la media empatan en MAE ≈ 4,27 | Para la mediana, **modelo de dos partes** (¿algún día? y ¿cuántos?) |
 | 23 | El MAE del modelo de dos partes baja al subir el umbral, pero solo por predecir más ceros (media predicha de 4,4 a 3,4 días) | **Umbral 0,5 fijo**: es el que corresponde a la mediana por definición, no se ajusta a la métrica |
-| 24 | En CV 5 × 5, dos partes gana al boosting de Poisson en MAE en 25/25 particiones (−0,58 días); Poisson gana en RMSE y R² | **Dos partes con mediana**, por la métrica principal (MAE). Pendiente de confirmar la métrica de la fase competitiva |
+| 24 | En CV 5 × 5, dos partes gana al boosting de Poisson en MAE en 25/25 particiones (−0,58 días); Poisson gana en RMSE y R² | **Dos partes con mediana**, por la métrica principal (MAE). Sustituido por la decisión #28 |
 | 25 | Clustering sin los objetivos: mejor silueta (0,185 frente a 0,143) y Davies-Bouldin (1,76 frente a 2,07) con 5 grupos, estabilidad parecida | **Se forman sin `diabetes` ni `dias_salud_fisica_mala`**: quedan como validación externa y la API no los exige |
 | 26 | Siluetas bajas en todo (0,16–0,24): un continuo. GMM inestable desde 3 grupos (ARI ≤ 0,83); K-means estable (0,81–0,97) | **K-means con 5 grupos**: mejor separación que con 4 y un perfil nuevo con sentido clínico (malestar psicológico) |
 | 27 | `anadir_features` exigía `ictus`, que el clustering no usa, y el modelo no podía entrenarse solo con sus columnas | Cada variable derivada se calcula solo si están sus columnas de origen |
+| 28 | El profesor confirma la métrica de regresión: MAE en test. El modelo de dos partes predice la mediana de los días positivos, no la de toda la distribución; ajustar sus hiperparámetros (60 combinaciones) no lo arregla (3,685 frente a 3,688) | **Mediana por umbrales** (un clasificador por umbral y la mediana de la distribución): gana en 25/25 particiones (−0,22 días); test 3,54 frente a 3,72 |
+| 29 | Clasificación: CatBoost, LightGBM, XGBoost, sus combinaciones y Optuna se quedan en ROC-AUC 0,8276 frente a 0,8275; ninguna gana en el 80 % de las particiones | **Se mantiene el ensamble** de la decisión #17: el techo está en los datos, como en la literatura con BRFSS (0,82–0,83) |
 
 ## Limitaciones conocidas
 
 - La prevalencia de diabetes (33 %) es artificial por el remuestreo: no admite lecturas epidemiológicas y las probabilidades del clasificador no son poblacionales. Para el uso real habría que corregir el *prior* y reajustar el umbral.
-- Todos los datos son autorreportados (sesgo de recuerdo, deseabilidad social, redondeo de días). Los cuatro tipos de modelo se quedan en ROC-AUC ≈ 0,82–0,83: el techo parece estar en la información disponible, no en el algoritmo.
+- Todos los datos son autorreportados (sesgo de recuerdo, deseabilidad social, redondeo de días). Todos los modelos probados, CatBoost, LightGBM y XGBoost incluidos, se quedan en ROC-AUC ≈ 0,82–0,83, el mismo rango que publica la literatura con estos datos: el techo está en la información disponible, no en el algoritmo.
 - Diseño transversal: las asociaciones no son causales (p. ej. la mala salud percibida es en parte consecuencia de la diabetes).
-- El servicio usa la plantilla del profesor (`servicio.py`) sin cambios y cumple el contrato del enunciado (apartado 4.1): recibe todas las columnas originales, sin preprocesar y con los vacíos como `null`. Queda por confirmar con el profesor la métrica de la fase competitiva; si dependiera de la `clase`, el umbral se ajusta en `modelado.CONFIG_FINAL` sin tocar el modelo.
+- El servicio usa la plantilla del profesor (`servicio.py`) sin cambios y cumple el contrato del enunciado (apartado 4.1): recibe todas las columnas originales, sin preprocesar y con los vacíos como `null`. El profesor confirmó (03/12/2026) que la fase competitiva mide la ROC-AUC sobre la `probabilidad` y el MAE de la regresión; el umbral de clasificación no afecta al ranking y se justifica en la defensa.
+- La regresión predice la mediana de cada paciente, no su media: la suma de las predicciones subestima el total de días de una población (3,3 frente a 5,0 de media).
