@@ -1,6 +1,5 @@
 import json
 
-import numpy as np
 
 from comun import MedianaPorUmbrales, cv_regresion, datos, md
 

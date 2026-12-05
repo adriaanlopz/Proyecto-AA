@@ -8,6 +8,16 @@ Proyecto de la asignatura de Aprendizaje Automático (UIE). A partir de la encue
 | Clasificación | Cribado de diabetes | `diabetes` (sí/no) | **Modelada y servida en la API** |
 | Regresión | Carga de enfermedad | `dias_salud_fisica_mala` (0–30) | **Modelada y servida en la API** |
 
+## Resultados en una tabla
+
+| Línea | Modelo final | Métrica | Validación cruzada 5 × 5 | Test | Referencia (Dummy) |
+|---|---|---|---|---|---|
+| Clasificación | Ensamble: logística con *splines* + *gradient boosting*, umbral 0,35 | ROC-AUC | 0,828 | **0,826** | 0,500 |
+| Regresión | Mediana por umbrales (*gradient boosting*) | MAE (días) | 3,48 | **3,54** | 5,00 |
+| Clusterización | K-means, 5 perfiles | Estabilidad entre mitades (ARI) | **0,85** | — | — |
+
+Validación y test dan prácticamente lo mismo: los modelos **no están sobreajustados**. Cada modelo se eligió solo con validación cruzada y solo sustituye a otro si gana en al menos 20 de las 25 particiones. El test se usó al final para confirmarlo. Las métricas de clasificación y regresión son las de la fase competitiva (ROC-AUC sobre la probabilidad y MAE).
+
 ## Estado
 
 **Punto de control 1 (S09)**
@@ -23,6 +33,13 @@ Proyecto de la asignatura de Aprendizaje Automático (UIE). A partir de la encue
 - [x] ZIP de entrega con `data/processed/` y artefactos → `python src/empaquetar.py`
 - [x] Regresión modelada y servida → `notebooks/04_modelado_regresion.ipynb` y `python src/entrenar.py regresion`
 - [x] Clusterización modelada y servida → `notebooks/05_clusterizacion.ipynb` y `python src/entrenar.py clusterizacion`
+
+**Entrega final (S15)**
+- [x] Regresión mejorada con la mediana por umbrales: MAE en test de 3,72 a 3,54 (decisión #28)
+- [x] Clasificación revisada con CatBoost, LightGBM, XGBoost y Optuna: ninguno supera al ensamble (decisión #29) → `experimentos/`
+- [x] Los 5 notebooks ejecutados de principio a fin con Python 3.12; el EDA termina con 10 comprobaciones automáticas
+- [x] Dos ZIP de entrega, código y pesos, probados en una carpeta limpia con un entorno nuevo
+- [ ] Informe (PDF, 10 páginas) y transparencias (PDF, 20 minutos)
 
 ## Resultados: clasificación (`diabetes`)
 
@@ -79,7 +96,7 @@ Proyecto/
 │   ├── modelado.py                 catálogo de modelos, evaluación (CV, IC bootstrap) y CONFIG_FINAL
 │   ├── entrenar.py                 reentrena la configuración final y guarda el artefacto de la API
 │   ├── servicio.py                 API común (plantilla del profesor, sin modificar)
-│   ├── empaquetar.py               genera el ZIP de entrega y comprueba que no falte nada
+│   ├── empaquetar.py               genera los ZIP de código y de pesos y comprueba que no falte nada
 │   └── eda_utils.py                estilo gráfico, estadísticos y gráficos
 ├── notebooks/
 │   ├── 01_eda.ipynb                EDA (resumen ejecutivo, 10 secciones, figuras 01–20)
@@ -108,15 +125,17 @@ Proyecto/
 
 ## Cómo reproducir
 
+La entrega son dos ZIP con la misma carpeta raíz: `equipo1_codigo.zip` y `equipo1_pesos.zip`. Al descomprimir los dos en el mismo sitio queda el proyecto completo. El CSV original no se incluye, porque tiene datos personales: hay que copiar `proy_diabetes_dev.csv` en la raíz para ejecutar los notebooks y las pruebas. Sin él, las pruebas que lo necesitan se saltan con un aviso. Solo con el ZIP de pesos ya se puede levantar la API (ver su `LEEME.md`).
+
 ```bash
 pip install -r requirements.txt
 
 # 1. Análisis, preprocesado y modelado (en este orden)
-python -m jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb
-python -m jupyter nbconvert --to notebook --execute --inplace notebooks/02_preprocesado.ipynb
-python -m jupyter nbconvert --to notebook --execute --inplace notebooks/03_modelado_clasificacion.ipynb
-python -m jupyter nbconvert --to notebook --execute --inplace notebooks/04_modelado_regresion.ipynb
-python -m jupyter nbconvert --to notebook --execute --inplace notebooks/05_clusterizacion.ipynb
+python -m nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb
+python -m nbconvert --to notebook --execute --inplace notebooks/02_preprocesado.ipynb
+python -m nbconvert --to notebook --execute --inplace notebooks/03_modelado_clasificacion.ipynb
+python -m nbconvert --to notebook --execute --inplace notebooks/04_modelado_regresion.ipynb
+python -m nbconvert --to notebook --execute --inplace notebooks/05_clusterizacion.ipynb
 
 # 2. Artefacto final que sirve la API (reentrena con los 12 750 pacientes)
 python src/entrenar.py clasificacion
@@ -126,8 +145,8 @@ python src/entrenar.py clusterizacion
 # 3. Pruebas del servicio
 python -m pytest tests -q
 
-# 4. ZIP de entrega (incluye data/processed, models y artifacts)
-python src/empaquetar.py --nombre PC2
+# 4. ZIP de entrega: entregas/equipo1_codigo.zip y entregas/equipo1_pesos.zip
+python src/empaquetar.py
 ```
 
 Todo usa una semilla fija (`SEMILLA = 42`), así que el resultado es reproducible. El notebook 03 termina con 10 comprobaciones (`assert`) sobre el modelo que se va a servir. Además verifica que `modelado.CONFIG_FINAL` coincide con lo que ha decidido, para que notebook y artefacto no se desincronicen.
@@ -192,7 +211,7 @@ Cambiando `clasificacion` por `regresion` o `clusterizacion` en el nombre del fi
 | 18 | Probabilidades ya calibradas; la isotónica no mejora el Brier | No se recalibra |
 | 19 | Con umbral 0,5 solo se detecta el 58 % de los diabéticos; máximo F1 y Youden coinciden en 0,35 | **Umbral 0,35** (sensibilidad 0,77), fijado dentro del pipeline con `FixedThresholdClassifier` |
 | 20 | Configuración cerrada con CV y validada una vez en test | El artefacto final se reentrena con los 12 750 pacientes (train + test) |
-| 21 | En el PC1 el ZIP llegó sin `data/processed/` ni artefactos | `src/empaquetar.py` los incluye explícitamente y falla si falta algún bloque |
+| 21 | En el PC1 el ZIP llegó sin `data/processed/` ni artefactos | `src/empaquetar.py` los incluye explícitamente y falla si falta algún bloque. En la entrega final genera dos ZIP (código y pesos) y nunca mete el CSV original |
 | 22 | Regresión: el boosting con error absoluto predice 0 a todos; los modelos de la media empatan en MAE ≈ 4,27 | Para la mediana, **modelo de dos partes** (¿algún día? y ¿cuántos?) |
 | 23 | El MAE del modelo de dos partes baja al subir el umbral, pero solo por predecir más ceros (media predicha de 4,4 a 3,4 días) | **Umbral 0,5 fijo**: es el que corresponde a la mediana por definición, no se ajusta a la métrica |
 | 24 | En CV 5 × 5, dos partes gana al boosting de Poisson en MAE en 25/25 particiones (−0,58 días); Poisson gana en RMSE y R² | **Dos partes con mediana**, por la métrica principal (MAE). Sustituido por la decisión #28 |

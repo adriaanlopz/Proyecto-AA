@@ -24,6 +24,8 @@ def a_instancias(df: pd.DataFrame) -> list[dict]:
 
 @pytest.fixture(scope="session")
 def crudo() -> pd.DataFrame:
+    if not pp.RUTA_DATOS_CRUDOS.is_file():
+        pytest.skip("Falta proy_diabetes_dev.csv: copiarlo en la raíz del proyecto (no se incluye en la entrega)")
     return pp.cargar_datos()
 
 
