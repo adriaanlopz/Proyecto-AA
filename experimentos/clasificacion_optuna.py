@@ -43,7 +43,7 @@ def cat(t):
 res = {}
 for nombre, f, n in (("lgbm", lgbm, 40), ("cat", cat, 25)):
     est = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=pp.SEMILLA))
-    est.optimize(lambda t: auc(f(t)), n_trials=n)
+    est.optimize(lambda t, f=f: auc(f(t)), n_trials=n)
     res[nombre] = (est.best_value, est.best_params)
     print(nombre, round(est.best_value, 4), est.best_params, flush=True)
 pickle.dump(res, open("optuna_clasif.pkl", "wb"))

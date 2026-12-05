@@ -44,7 +44,7 @@ pickle.dump({"oof": oof, "splits": SPLITS, "y": y.values}, open(sys.argv[1], "wb
 
 
 def auc_por_pliegue(probs):
-    return np.array([roc_auc_score(y.iloc[va], p) for (tr, va), p in zip(SPLITS, probs)])
+    return np.array([roc_auc_score(y.iloc[va], p) for (tr, va), p in zip(SPLITS, probs, strict=True)])
 
 
 base = auc_por_pliegue(oof["actual"])

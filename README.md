@@ -8,6 +8,16 @@ Proyecto de la asignatura de Aprendizaje Automático (UIE). A partir de la encue
 | Clasificación | Cribado de diabetes | `diabetes` (sí/no) | **Modelada y servida en la API** |
 | Regresión | Carga de enfermedad | `dias_salud_fisica_mala` (0–30) | **Modelada y servida en la API** |
 
+## Resultados en una tabla
+
+| Línea | Modelo final | Métrica | Validación cruzada 5 × 5 | Test | Referencia (Dummy) |
+|---|---|---|---|---|---|
+| Clasificación | Ensamble: logística con *splines* + *gradient boosting*, umbral 0,35 | ROC-AUC | 0,828 | **0,826** | 0,500 |
+| Regresión | Mediana por umbrales (*gradient boosting*) | MAE (días) | 3,48 | **3,54** | 5,00 |
+| Clusterización | K-means, 5 perfiles | Estabilidad entre mitades (ARI) | **0,85** | — | — |
+
+Validación y test dan prácticamente lo mismo: los modelos **no están sobreajustados**. Cada modelo se eligió solo con validación cruzada y solo sustituye a otro si gana en al menos 20 de las 25 particiones. El test se usó al final para confirmarlo. Las métricas de clasificación y regresión son las de la fase competitiva (ROC-AUC sobre la probabilidad y MAE).
+
 ## Estado
 
 **Punto de control 1 (S09)**
@@ -20,9 +30,16 @@ Proyecto de la asignatura de Aprendizaje Automático (UIE). A partir de la encue
 - [x] Clasificación modelada → `notebooks/03_modelado_clasificacion.ipynb` y `src/modelado.py`
 - [x] Artefacto final reproducible → `python src/entrenar.py clasificacion` → `artifacts/`
 - [x] API común respondiendo para las tres líneas → `src/servicio.py`, con 31 pruebas en `tests/`
-- [x] Dos ZIP de entrega, código y pesos, sin el CSV original → `python src/empaquetar.py`
+- [x] ZIP de entrega con `data/processed/` y artefactos → `python src/empaquetar.py`
 - [x] Regresión modelada y servida → `notebooks/04_modelado_regresion.ipynb` y `python src/entrenar.py regresion`
 - [x] Clusterización modelada y servida → `notebooks/05_clusterizacion.ipynb` y `python src/entrenar.py clusterizacion`
+
+**Entrega final (S15)**
+- [x] Regresión mejorada con la mediana por umbrales: MAE en test de 3,72 a 3,54 (decisión #28)
+- [x] Clasificación revisada con CatBoost, LightGBM, XGBoost y Optuna: ninguno supera al ensamble (decisión #29) → `experimentos/`
+- [x] Los 5 notebooks ejecutados de principio a fin con Python 3.12; el EDA termina con 10 comprobaciones automáticas
+- [x] Dos ZIP de entrega, código y pesos, probados en una carpeta limpia con un entorno nuevo
+- [ ] Informe (PDF, 10 páginas) y transparencias (PDF, 20 minutos)
 
 ## Resultados: clasificación (`diabetes`)
 

@@ -1,9 +1,6 @@
-import json
-import sys
-
 import pandas as pd
 
-from comun import MedianaMulticlase, MedianaPorUmbrales, cv_regresion, datos, md, pp
+from comun import MedianaMulticlase, MedianaPorUmbrales, cv_regresion, datos, md
 
 X, _, y, _ = datos("regresion")
 PLIEGUES = md.validacion_cruzada_regresion(y)
