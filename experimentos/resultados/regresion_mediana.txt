@@ -1,7 +1,7 @@
 Dos partes (actual) 3.6877 por pliegue: [3.815, 3.643, 3.776, 3.603, 3.601] 22s
 Mediana por umbrales (boosting) 3.4577 por pliegue: [3.665, 3.438, 3.536, 3.288, 3.362] 260s
 Mediana multiclase (boosting) 3.4717 por pliegue: [3.641, 3.457, 3.554, 3.309, 3.398] 137s
-                                   MAE   RMSE     R²  MAE (0 días)  MAE (1-29 días)  MAE (30 días)  Media predicha  segundos
+                                   MAE   RMSE     RÂ²  MAE (0 dÃ­as)  MAE (1-29 dÃ­as)  MAE (30 dÃ­as)  Media predicha  segundos
 Dos partes (actual)              3.688  7.488  0.368         1.291            6.017         11.608           4.385    21.853
 Mediana por umbrales (boosting)  3.458  7.641  0.342         0.673            5.816         13.787           3.290   260.302
 Mediana multiclase (boosting)    3.472  7.754  0.322         0.684            5.915         13.546           3.330   136.578

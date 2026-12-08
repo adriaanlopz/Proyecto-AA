@@ -19,6 +19,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from joblib import Parallel, delayed
 from sklearn.base import BaseEstimator, RegressorMixin, clone
 from sklearn.cluster import KMeans
 from sklearn.compose import ColumnTransformer
@@ -105,16 +106,20 @@ def quitar_derivadas(X: pd.DataFrame) -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 
 
-def construir_modelo(linea: str, estimador: Any, umbral: float | None = None) -> Pipeline:
+def construir_modelo(
+    linea: str, estimador: Any, umbral: float | None = None, imputar: bool = True
+) -> Pipeline:
     """Pipeline completo: datos crudos → preprocesador → estimador.
 
     Si se pasa `umbral`, el estimador se envuelve en `FixedThresholdClassifier`
     *dentro* del pipeline: `predict` aplica ese umbral y el pipeline sigue
     exponiendo `feature_names_in_`, que el servicio usa para filtrar columnas.
+    `imputar=False` deja los nulos al estimador (solo para boosting).
     """
     if umbral is not None:
         estimador = FixedThresholdClassifier(estimador, threshold=umbral, response_method="predict_proba")
-    return Pipeline([("pre", pp.construir_preprocesador(linea)), ("modelo", estimador)])
+    preprocesador = pp.construir_preprocesador(linea, imputar=imputar)
+    return Pipeline([("pre", preprocesador), ("modelo", estimador)])
 
 
 def logistica(C: float = 1.0) -> Pipeline:
@@ -163,6 +168,10 @@ def gradient_boosting(**params: Any) -> HistGradientBoostingClassifier:
         max_leaf_nodes=8,
         min_samples_leaf=40,
         l2_regularization=1.0,
+        # Sin parada temprana. Con más de 10 000 filas sklearn la activa sola: aparta un 10 %
+        # de los datos y deja de añadir árboles cuando no baja la log-loss. En los pliegues de
+        # la validación cruzada no se activa (hay menos filas), así que el modelo final no sería
+        # el que se ha validado y el número de árboles se decidiría con otra métrica.
         early_stopping=False,
         random_state=pp.SEMILLA,
     )
@@ -314,49 +323,13 @@ class DosPartes(BaseEstimator, RegressorMixin):
         return np.where(prob >= self.umbral, dias, 0.0)
 
 
-class MedianaPorUmbrales(BaseEstimator, RegressorMixin):
-    """Mediana de la distribución de días estimada con un clasificador por umbral.
-
-    Para cada umbral t (0, 1, …, 29) un clasificador estima P(días > t). La curva se
-    fuerza a ser no creciente y se predice el primer valor en el que baja de 0,5: la
-    mediana de toda la distribución del paciente, ceros incluidos, que es lo que
-    minimiza el error absoluto. El modelo de dos partes predecía la mediana solo de
-    los días positivos.
-    """
-
-    def __init__(self, clasificador: Any, umbrales: tuple = tuple(range(DIAS_MAX)), nivel: float = 0.5):
-        self.clasificador = clasificador
-        self.umbrales = umbrales
-        self.nivel = nivel
-
-    def fit(self, X, y):
-        y = np.asarray(y, dtype=float)
-        self.umbrales_ = [t for t in self.umbrales if 0 < (y > t).mean() < 1]
-        self.clasificadores_ = [clone(self.clasificador).fit(X, (y > t).astype(int)) for t in self.umbrales_]
-        return self
-
-    def prob_supera(self, X) -> np.ndarray:
-        """P(días > t) para cada umbral (columnas), no creciente en t."""
-        P = np.column_stack([c.predict_proba(X)[:, 1] for c in self.clasificadores_])
-        return np.minimum.accumulate(P, axis=1)
-
-    def predict(self, X):
-        k = (self.prob_supera(X) > 1 - self.nivel).sum(axis=1)
-        valores = np.asarray(list(self.umbrales_) + [DIAS_MAX], dtype=float)
-        return valores[k]
-
-
-def mediana_umbrales(params_clasificador: dict | None = None, nivel: float = 0.5) -> MedianaPorUmbrales:
-    return MedianaPorUmbrales(gradient_boosting(**(params_clasificador or {})), nivel=nivel)
-
-
 def boosting_regresion(perdida: str = "poisson", **params: Any) -> HistGradientBoostingRegressor:
     base = dict(
         learning_rate=0.05,
         max_iter=300,
         max_leaf_nodes=15,
         min_samples_leaf=40,
-        early_stopping=False,
+        early_stopping=False,  # por lo mismo que en gradient_boosting
         random_state=pp.SEMILLA,
     )
     return HistGradientBoostingRegressor(loss=perdida, **(base | params))
@@ -375,8 +348,108 @@ def dos_partes(
     )
 
 
-def construir_regresion(estimador: Any) -> Pipeline:
-    return construir_modelo("regresion", RegresorAcotado(estimador))
+def construir_regresion(estimador: Any, imputar: bool = True) -> Pipeline:
+    return construir_modelo("regresion", RegresorAcotado(estimador), imputar=imputar)
+
+
+# ---------------------------------------------------------------------------
+# Regresión: distribución de los días y su mediana (modelo final)
+# ---------------------------------------------------------------------------
+
+# Niveles de los cuantiles de los días de quien tiene alguno (parte positiva).
+NIVELES_CUANTILES = (0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95)
+# Umbrales k de los clasificadores P(días <= k): los valores en los que se amontonan
+# las respuestas (EDA, figura 08). Entre dos umbrales la probabilidad se mantiene.
+UMBRALES_DIAS = (0, 1, 2, 3, 4, 5, 7, 10, 14, 15, 20, 25, 29)
+DIAS_POSIBLES = np.arange(DIAS_MAX)  # k = 0..29; P(días <= 30) siempre es 1
+
+
+class DistribucionDias(BaseEstimator, RegressorMixin):
+    """Estima la distribución de los días de cada paciente y predice su mediana.
+
+    El valor que minimiza el error absoluto (MAE) es la mediana. Con un 60 % de ceros, la
+    mediana de un paciente depende de la probabilidad de que tenga algún día y de cuántos
+    tiene si los tiene. La distribución P(días <= k), k = 0..29, se estima de dos formas
+    y se promedia, igual que el ensamble de clasificación promedia dos modelos:
+
+    1. Dos partes: un clasificador da p = P(días > 0) y unos regresores de cuantiles dan
+       los cuantiles de los días de quien tiene alguno. Juntos:
+       P(días <= k) = (1 - p) + p * P(días <= k | días > 0).
+    2. Acumulada: un clasificador para cada umbral k estima P(días <= k) directamente.
+
+    `predict` devuelve la mediana, el primer k con P(días <= k) >= 0,5. Es la corrección
+    del modelo de dos partes del PC2, que con p >= 0,5 predecía la mediana de la parte
+    positiva: si p = 0,6, la mediana del paciente es el cuantil (0,6 - 0,5) / 0,6 = 0,17
+    de sus días, bastante menos. `media` devuelve el valor esperado, que es lo que hace
+    falta para estimar el total de días de una población (planificación de la demanda).
+    """
+
+    def __init__(
+        self,
+        params_clasificador: dict | None = None,
+        params_cuantiles: dict | None = None,
+        peso_dos_partes: float = 0.5,
+        niveles: tuple = NIVELES_CUANTILES,
+        umbrales: tuple = UMBRALES_DIAS,
+    ):
+        self.params_clasificador = params_clasificador
+        self.params_cuantiles = params_cuantiles
+        self.peso_dos_partes = peso_dos_partes
+        self.niveles = niveles
+        self.umbrales = umbrales
+
+    def _clasificador(self) -> HistGradientBoostingClassifier:
+        return gradient_boosting(**(self.params_clasificador or {}))
+
+    def _cuantil(self, nivel: float) -> HistGradientBoostingRegressor:
+        return boosting_regresion("quantile", quantile=nivel, **(self.params_cuantiles or {}))
+
+    def fit(self, X, y):
+        y = np.asarray(y, dtype=float)
+        positivos = y > 0
+        # 1. Dos partes: ¿algún día? y cuantiles de los días de quien tiene alguno
+        self.clasificador_ = self._clasificador().fit(X, positivos.astype(int))
+        self.cuantiles_ = [self._cuantil(n).fit(X[positivos], y[positivos]) for n in self.niveles]
+        # 2. Acumulada: un clasificador por umbral
+        self.acumulados_ = [self._clasificador().fit(X, (y <= k).astype(int)) for k in self.umbrales]
+        return self
+
+    def distribucion(self, X) -> np.ndarray:
+        """P(días <= k) para k = 0..29, una fila por paciente."""
+        # 1. Dos partes. Los cuantiles se ordenan (cada modelo se ajusta por separado) y
+        #    se completan con P(días <= 30) = 1 para poder interpolar entre ellos.
+        p = self.clasificador_.predict_proba(X)[:, 1]
+        cuantiles = np.column_stack([m.predict(X) for m in self.cuantiles_])
+        cuantiles = np.maximum.accumulate(np.clip(cuantiles, 1, DIAS_MAX), axis=1)
+        niveles = np.append(self.niveles, 1.0)
+        F_positivos = np.array([
+            np.interp(DIAS_POSIBLES, np.append(q, DIAS_MAX), niveles, left=0.0) for q in cuantiles
+        ])
+        F_dos_partes = (1 - p)[:, None] + p[:, None] * F_positivos
+        # 2. Acumulada, siempre creciente y en escalón entre umbrales
+        F_umbrales = np.column_stack([m.predict_proba(X)[:, 1] for m in self.acumulados_])
+        F_umbrales = np.maximum.accumulate(F_umbrales, axis=1)
+        columna = np.searchsorted(self.umbrales, DIAS_POSIBLES, side="right") - 1
+        F_acumulada = F_umbrales[:, columna]
+        w = self.peso_dos_partes
+        return w * F_dos_partes + (1 - w) * F_acumulada
+
+    def predict(self, X) -> np.ndarray:
+        """Mediana de la distribución: el primer k con P(días <= k) >= 0,5 (30 si no llega)."""
+        llega = self.distribucion(X) >= 0.5
+        return np.where(llega.any(axis=1), llega.argmax(axis=1), DIAS_MAX).astype(float)
+
+    def media(self, X) -> np.ndarray:
+        """Días esperados: suma de P(días > k) para k = 0..29."""
+        return (1 - self.distribucion(X)).sum(axis=1)
+
+
+def distribucion_dias(
+    params_clasificador: dict | None = None,
+    params_cuantiles: dict | None = None,
+    peso_dos_partes: float = 0.5,
+) -> DistribucionDias:
+    return DistribucionDias(params_clasificador, params_cuantiles, peso_dos_partes)
 
 
 def candidatos_regresion() -> dict[str, Any]:
@@ -418,14 +491,21 @@ def metricas_regresion(y, pred) -> dict[str, float]:
     }
 
 
-def evaluar_cv_regresion(modelo: Pipeline, X: pd.DataFrame, y: pd.Series, pliegues: list) -> pd.DataFrame:
-    filas = []
-    for entreno, valida in pliegues:
-        inicio = time.perf_counter()
-        ajustado = clone(modelo).fit(X.iloc[entreno], y.iloc[entreno])
-        segundos = time.perf_counter() - inicio
-        fila = metricas_regresion(y.iloc[valida], ajustado.predict(X.iloc[valida]))
-        filas.append(fila | {"Tiempo ajuste (s)": segundos})
+def _pliegue_regresion(modelo: Pipeline, X: pd.DataFrame, y: pd.Series, entreno, valida) -> dict[str, float]:
+    inicio = time.perf_counter()
+    ajustado = clone(modelo).fit(X.iloc[entreno], y.iloc[entreno])
+    segundos = time.perf_counter() - inicio
+    fila = metricas_regresion(y.iloc[valida], ajustado.predict(X.iloc[valida]))
+    return fila | {"Tiempo ajuste (s)": segundos}
+
+
+def evaluar_cv_regresion(
+    modelo: Pipeline, X: pd.DataFrame, y: pd.Series, pliegues: list, n_jobs: int | None = None
+) -> pd.DataFrame:
+    """Métricas de regresión por pliegue. Con `n_jobs=-1` los pliegues se ajustan en paralelo."""
+    filas = Parallel(n_jobs=n_jobs)(
+        delayed(_pliegue_regresion)(modelo, X, y, entreno, valida) for entreno, valida in pliegues
+    )
     return pd.DataFrame(filas)
 
 
@@ -487,7 +567,7 @@ CONFIG_FINAL: dict[str, dict[str, Any]] = {
     "clasificacion": {
         "estimador": "ensamble",
         # Rejilla (sección 5): C × nodos del spline del IMC × nodos del resto
-        "params_logistica": {"C": 1.0, "nodos_imc": 4, "nodos_resto": 4},
+        "params_logistica": {"C": 3, "nodos_imc": 4, "nodos_resto": 4},
         # Búsqueda aleatoria de 40 combinaciones (sección 5), redondeada a 4 decimales
         "params_boosting": {
             "l2_regularization": 7.076,
@@ -497,13 +577,27 @@ CONFIG_FINAL: dict[str, dict[str, Any]] = {
             "min_samples_leaf": 122,
         },
         # Máximo F1 sobre probabilidades fuera de pliegue (sección 7.2)
-        "umbral": 0.35,
+        "umbral": 0.34,
     },
     "regresion": {
-        # Mediana de toda la distribución (notebook 04, sección 5.2): gana al modelo de dos partes en 25/25 particiones
-        "estimador": "mediana_umbrales",
-        "nivel": 0.5,
-        "params_clasificador": {},
+        # Notebook 04, secciones 6 y 7: distribución de los días y su mediana (mínimo MAE)
+        "estimador": "distribucion_dias",
+        # Los nulos se dejan al boosting (sección 7)
+        "imputar": False,
+        "params_clasificador": {
+            "learning_rate": 0.02,
+            "max_iter": 600,
+            "max_leaf_nodes": 6,
+            "min_samples_leaf": 100,
+            "l2_regularization": 5.0,
+        },
+        "params_cuantiles": {
+            "learning_rate": 0.03,
+            "max_iter": 400,
+            "max_leaf_nodes": 8,
+            "min_samples_leaf": 80,
+        },
+        "peso_dos_partes": 0.5,
     },
     "clustering": {
         "estimador": "kmeans",
@@ -522,15 +616,15 @@ def construir_final(linea: str) -> Pipeline:
             raise ValueError(f"Estimador desconocido en CONFIG_FINAL: {cfg['estimador']!r}")
         return construir_clustering(kmeans(cfg["k"]))
     if linea == "regresion":
-        if cfg["estimador"] == "mediana_umbrales":
-            estimador = mediana_umbrales(cfg["params_clasificador"], cfg["nivel"])
+        if cfg["estimador"] == "distribucion_dias":
+            estimador = distribucion_dias(cfg["params_clasificador"], cfg["params_cuantiles"], cfg["peso_dos_partes"])
         elif cfg["estimador"] == "dos_partes":
             estimador = dos_partes(cfg["umbral"], cfg["params_clasificador"], cfg["params_regresor"])
         elif cfg["estimador"] == "boosting_poisson":
             estimador = boosting_regresion("poisson", **cfg["params_regresor"])
         else:
             raise ValueError(f"Estimador desconocido en CONFIG_FINAL: {cfg['estimador']!r}")
-        return construir_regresion(estimador)
+        return construir_regresion(estimador, imputar=cfg.get("imputar", True))
     if cfg["estimador"] == "ensamble":
         estimador = ensamble(cfg["params_logistica"], cfg["params_boosting"])
     elif cfg["estimador"] == "logistica_splines":

@@ -126,7 +126,12 @@ CATEGORIAS_IMC = {
 _CORTES_IMC = [-np.inf, 18.5, 25, 30, 35, 40, np.inf]
 
 # Rangos plausibles: lo que caiga fuera se considera error de registro y pasa a nulo.
-RANGO_IMC = (10, 100)
+# IMC por encima de 70: 29 pacientes (0,23 %) que no se comportan como obesidad extrema.
+# Hasta 70 la diabetes sube con el IMC (74 % entre 50 y 70), pero por encima baja al
+# 31 %, que es la media de la muestra, los días de mala salud física bajan de 11,7 a 6,2
+# y los valores se repiten (87 y 89 aparecen cuatro veces cada uno). Se tratan como
+# error de registro (EDA, sección 2.4).
+RANGO_IMC = (10, 70)
 RANGO_DIAS = (0, 30)
 
 # Columnas tras la limpieza, agrupadas por tipo.
@@ -341,7 +346,9 @@ def columnas_crudas(linea: str, con_objetivo_cruzado: bool = False) -> list[str]
     return columnas
 
 
-def construir_preprocesador(linea: str, con_objetivo_cruzado: bool = False) -> Pipeline:
+def construir_preprocesador(
+    linea: str, con_objetivo_cruzado: bool = False, imputar: bool = True
+) -> Pipeline:
     """Pipeline crudo → matriz lista para modelar.
 
     1. `preparar`: limpieza determinista + variables derivadas.
@@ -349,11 +356,19 @@ def construir_preprocesador(linea: str, con_objetivo_cruzado: bool = False) -> P
        - continuas y ordinales: imputación por mediana + estandarización;
        - binarias: imputación por la moda (se quedan en 0/1). En clustering también
          se estandarizan para que todas las variables pesen igual en las distancias.
+
+    Con `imputar=False` las columnas pasan tal cual, con sus nulos. Solo tiene sentido
+    para modelos de boosting (`HistGradientBoosting*`), que aprenden en cada corte hacia
+    qué lado mandar a los pacientes sin dato en lugar de darles la mediana. Ningún
+    paciente se descarta: todos reciben su predicción.
     """
     cols = columnas_features(linea, con_objetivo_cruzado)
-    numerico = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
-    binario = SimpleImputer(strategy="most_frequent")
-    if linea == "clustering":
+    if imputar:
+        numerico = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
+        binario = SimpleImputer(strategy="most_frequent")
+    else:
+        numerico = binario = "passthrough"
+    if linea == "clustering" and imputar:
         binario = make_pipeline(binario, StandardScaler())
 
     columnas = ColumnTransformer(

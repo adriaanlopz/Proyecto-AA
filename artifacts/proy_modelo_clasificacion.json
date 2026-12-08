@@ -1,7 +1,7 @@
 {
   "linea": "clasificacion",
   "modelo_version": "1.0.0",
-  "entrenado": "2026-12-08T14:41:11+00:00",
+  "entrenado": "2026-12-08T15:21:19+00:00",
   "n_entrenamiento": 12750,
   "prevalencia_entrenamiento": 0.3324,
   "columnas_entrada": [
@@ -27,7 +27,7 @@
   "configuracion": {
     "estimador": "ensamble",
     "params_logistica": {
-      "C": 1.0,
+      "C": 3,
       "nodos_imc": 4,
       "nodos_resto": 4
     },
@@ -38,7 +38,7 @@
       "max_leaf_nodes": 6,
       "min_samples_leaf": 122
     },
-    "umbral": 0.35
+    "umbral": 0.34
   },
   "evaluacion_notebook": {
     "linea": "clasificacion",
@@ -46,7 +46,7 @@
     "config": {
       "estimador": "ensamble",
       "params_logistica": {
-        "C": 1.0,
+        "C": 3,
         "nodos_imc": 4,
         "nodos_resto": 4
       },
@@ -57,7 +57,7 @@
         "max_leaf_nodes": 6,
         "min_samples_leaf": 122
       },
-      "umbral": 0.35
+      "umbral": 0.34
     },
     "columnas_entrada": [
       "imc",
@@ -80,64 +80,64 @@
       "sexo"
     ],
     "cv_repetida_5x5": {
-      "ROC-AUC": 0.8275,
-      "PR-AUC": 0.6797,
-      "Brier": 0.1572,
-      "Log-loss": 0.4731
+      "ROC-AUC": 0.8276,
+      "PR-AUC": 0.681,
+      "Brier": 0.1571,
+      "Log-loss": 0.4729
     },
     "test": {
       "ROC-AUC": {
-        "valor": 0.8266,
-        "IC inf.": 0.8099,
-        "IC sup.": 0.8423
+        "valor": 0.8261,
+        "IC inf.": 0.8093,
+        "IC sup.": 0.842
       },
       "PR-AUC": {
-        "valor": 0.6845,
-        "IC inf.": 0.6483,
-        "IC sup.": 0.7193
+        "valor": 0.6827,
+        "IC inf.": 0.6467,
+        "IC sup.": 0.7173
       },
       "Brier": {
-        "valor": 0.1578,
-        "IC inf.": 0.1499,
-        "IC sup.": 0.1654
+        "valor": 0.158,
+        "IC inf.": 0.1502,
+        "IC sup.": 0.1657
       },
       "Log-loss": {
-        "valor": 0.4729,
-        "IC inf.": 0.4534,
-        "IC sup.": 0.4927
+        "valor": 0.4734,
+        "IC inf.": 0.4538,
+        "IC sup.": 0.4935
       },
       "Sensibilidad": {
-        "valor": 0.7547,
-        "IC inf.": 0.7243,
-        "IC sup.": 0.7843
+        "valor": 0.7653,
+        "IC inf.": 0.7353,
+        "IC sup.": 0.7947
       },
       "Especificidad": {
-        "valor": 0.7274,
-        "IC inf.": 0.7067,
-        "IC sup.": 0.7473
+        "valor": 0.7174,
+        "IC inf.": 0.6965,
+        "IC sup.": 0.7374
       },
       "Precisión (VPP)": {
-        "valor": 0.5797,
-        "IC inf.": 0.5497,
-        "IC sup.": 0.6073
+        "valor": 0.5743,
+        "IC inf.": 0.5446,
+        "IC sup.": 0.6024
       },
       "F1": {
-        "valor": 0.6557,
-        "IC inf.": 0.6301,
-        "IC sup.": 0.6806
+        "valor": 0.6562,
+        "IC inf.": 0.6303,
+        "IC sup.": 0.6799
       },
       "Exactitud": {
-        "valor": 0.7365,
-        "IC inf.": 0.7188,
-        "IC sup.": 0.7529
+        "valor": 0.7333,
+        "IC inf.": 0.7157,
+        "IC sup.": 0.7494
       }
     },
     "objetivo_cruzado": [
       {
         "línea": "clasificacion",
         "modelo": "Logística",
-        "sin objetivo cruzado": 0.823,
-        "con objetivo cruzado": 0.823,
+        "sin objetivo cruzado": 0.8247,
+        "con objetivo cruzado": 0.8247,
         "mejora media": 0.0,
         "de mejora": 0.0003,
         "pliegues en que mejora": "3/5"
@@ -145,29 +145,29 @@
       {
         "línea": "clasificacion",
         "modelo": "Gradient Boosting",
-        "sin objetivo cruzado": 0.8247,
-        "con objetivo cruzado": 0.8241,
-        "mejora media": -0.0005,
-        "de mejora": 0.0007,
+        "sin objetivo cruzado": 0.8257,
+        "con objetivo cruzado": 0.8246,
+        "mejora media": -0.0011,
+        "de mejora": 0.0009,
         "pliegues en que mejora": "1/5"
       },
       {
         "línea": "regresion",
         "modelo": "GLM Poisson",
-        "sin objetivo cruzado": 4.4946,
-        "con objetivo cruzado": 4.4952,
-        "mejora media": -0.0007,
-        "de mejora": 0.0009,
+        "sin objetivo cruzado": 4.4933,
+        "con objetivo cruzado": 4.494,
+        "mejora media": -0.0008,
+        "de mejora": 0.0011,
         "pliegues en que mejora": "2/5"
       },
       {
         "línea": "regresion",
         "modelo": "HGB (pérdida Poisson)",
-        "sin objetivo cruzado": 4.2614,
-        "con objetivo cruzado": 4.2634,
-        "mejora media": -0.002,
-        "de mejora": 0.0094,
-        "pliegues en que mejora": "3/5"
+        "sin objetivo cruzado": 4.2661,
+        "con objetivo cruzado": 4.2694,
+        "mejora media": -0.0033,
+        "de mejora": 0.0113,
+        "pliegues en que mejora": "2/5"
       }
     ]
   },

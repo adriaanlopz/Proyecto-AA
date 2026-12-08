@@ -1,0 +1,3 @@
+Distribución de los días (final): MAE CV 3.4389 ± 0.1041
+Mediana por umbrales (alternativa): MAE CV 3.4804 ± 0.1046
+La distribución de los días gana en 24 de 25 particiones; diferencia media -0.0415 días (de -0.0946 a +0.0338)
