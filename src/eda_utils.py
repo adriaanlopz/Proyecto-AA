@@ -131,8 +131,8 @@ def tabla_prevalencia(df: pd.DataFrame, col: str, target: str) -> pd.DataFrame:
     """Proporción de target=1 por categoría de `col`, con IC 95 % de Wilson."""
     g = df.groupby(col, observed=True)[target].agg(["sum", "count"])
     g["prevalencia"] = g["sum"] / g["count"]
-    ic = [ic_proporcion(s, n) for s, n in zip(g["sum"], g["count"])]
-    g["ic_inf"], g["ic_sup"] = zip(*ic)
+    ic = [ic_proporcion(s, n) for s, n in zip(g["sum"], g["count"], strict=True)]
+    g["ic_inf"], g["ic_sup"] = zip(*ic, strict=True)
     return g.rename(columns={"sum": "casos", "count": "n"})
 
 

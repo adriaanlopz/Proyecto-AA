@@ -2,7 +2,7 @@
 
 Intentos de mejora de las dos líneas que compiten (diciembre de 2026), después de que el profesor confirmara las métricas de la fase competitiva: **ROC-AUC** sobre la probabilidad en clasificación y **MAE** en regresión.
 
-Usan las mismas particiones, semilla y preprocesado que los notebooks (`src/`). Los de CatBoost, LightGBM, XGBoost y Optuna necesitan además algunas librerías que el proyecto no usa (CatBoost, LightGBM, XGBoost y Optuna); por eso van aparte, con su propio archivo de dependencias, y la API no depende de ellas. `clasificacion_extra.py` y `regresion_cara_a_cara.py` solo usan las librerías del proyecto y se lanzan desde la raíz (ver el README principal).
+Usan las mismas particiones, semilla y preprocesado que los notebooks (`src/`). Los de CatBoost, LightGBM, XGBoost y Optuna necesitan además esas librerías, que el proyecto no usa; por eso van aparte, con su propio archivo de dependencias, y la API no depende de ellas. `clasificacion_extra.py` y `regresion_cara_a_cara.py` solo usan las librerías del proyecto y se lanzan desde la raíz (ver el README principal).
 
 ```bash
 python -m venv .venv_exp
@@ -11,7 +11,7 @@ cd experimentos
 ..\.venv_exp\Scripts\python regresion_mediana.py
 ```
 
-La salida de cada script está en `resultados/` (la de `clasificacion_extra.py`, en `reports/clasificacion_extra.csv`). Los scripts con CatBoost, LightGBM, XGBoost y Optuna se lanzaron el 5 de diciembre, antes de anular los 29 IMC por encima de 70 (decisión #28 del README principal). No se han vuelto a lanzar con los datos limpios; el cara a cara del final sí está hecho con ellos.
+La salida de cada script está en `resultados/` (la de `clasificacion_extra.py`, en `reports/clasificacion_extra.csv`). Los scripts del 5 de diciembre (todos menos `clasificacion_extra.py` y `regresion_cara_a_cara.py`) se lanzaron antes de anular los 29 IMC por encima de 70 (decisión #28 del README principal) y no se han vuelto a lanzar con los datos limpios; esos dos sí están hechos con ellos.
 
 ## Regla de decisión, fijada antes de ver los resultados
 
