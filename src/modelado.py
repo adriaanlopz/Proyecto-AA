@@ -163,6 +163,7 @@ def gradient_boosting(**params: Any) -> HistGradientBoostingClassifier:
         max_leaf_nodes=8,
         min_samples_leaf=40,
         l2_regularization=1.0,
+        early_stopping=False,
         random_state=pp.SEMILLA,
     )
     return HistGradientBoostingClassifier(**(base | params))
@@ -355,6 +356,7 @@ def boosting_regresion(perdida: str = "poisson", **params: Any) -> HistGradientB
         max_iter=300,
         max_leaf_nodes=15,
         min_samples_leaf=40,
+        early_stopping=False,
         random_state=pp.SEMILLA,
     )
     return HistGradientBoostingRegressor(loss=perdida, **(base | params))

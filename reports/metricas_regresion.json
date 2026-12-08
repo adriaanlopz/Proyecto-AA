@@ -56,39 +56,39 @@
   },
   "test": {
     "MAE": {
-      "valor": 3.5357,
-      "IC inf.": 3.2525,
-      "IC sup.": 3.8055
+      "valor": 3.5141,
+      "IC inf.": 3.2396,
+      "IC sup.": 3.7702
     },
     "RMSE": {
-      "valor": 7.872,
-      "IC inf.": 7.4198,
-      "IC sup.": 8.3051
+      "valor": 7.7869,
+      "IC inf.": 7.3359,
+      "IC sup.": 8.2067
     },
     "R²": {
-      "valor": 0.3063,
-      "IC inf.": 0.2418,
-      "IC sup.": 0.3758
+      "valor": 0.3213,
+      "IC inf.": 0.2561,
+      "IC sup.": 0.3872
     },
     "MAE (0 días)": {
-      "valor": 0.6612,
-      "IC inf.": 0.5104,
-      "IC sup.": 0.824
+      "valor": 0.6951,
+      "IC inf.": 0.5477,
+      "IC sup.": 0.8591
     },
     "MAE (1-29 días)": {
-      "valor": 5.8269,
-      "IC inf.": 5.3646,
-      "IC sup.": 6.253
+      "valor": 5.7235,
+      "IC inf.": 5.2785,
+      "IC sup.": 6.1165
     },
     "MAE (30 días)": {
-      "valor": 14.6597,
-      "IC inf.": 13.0475,
-      "IC sup.": 16.3313
+      "valor": 14.5462,
+      "IC inf.": 12.9215,
+      "IC sup.": 16.1858
     },
     "Media predicha": {
-      "valor": 3.2929,
-      "IC inf.": 2.9914,
-      "IC sup.": 3.5836
+      "valor": 3.3976,
+      "IC inf.": 3.0917,
+      "IC sup.": 3.6896
     }
   }
 }
