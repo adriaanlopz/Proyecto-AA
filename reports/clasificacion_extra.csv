@@ -1,0 +1,16 @@
+,ROC-AUC,diferencia con el ensamble,particiones en que mejora (de 25)
+ensamble + logística con interacciones,0.8284,0.0008,22
+ensamble + red neuronal (32),0.8278,0.0002,13
+ensamble final (logística + boosting),0.8276,0.0,0
+ensamble con peso 0.3 en la logística,0.8275,-0.0001,10
+ensamble con peso 0.7 en la logística,0.8273,-0.0003,5
+ensamble + random forest,0.827,-0.0006,7
+ensamble + extra trees,0.8269,-0.0007,6
+boosting monótono,0.8268,-0.0008,5
+boosting,0.8267,-0.0009,4
+"boosting, nulos nativos",0.8266,-0.001,2
+logística + splines,0.8261,-0.0014,2
+logística con interacciones,0.8239,-0.0037,1
+red neuronal (32),0.8225,-0.005,2
+random forest,0.8198,-0.0077,0
+extra trees,0.8158,-0.0118,0

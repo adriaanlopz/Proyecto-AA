@@ -30,7 +30,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 DESTINO = RAIZ / "entregas"
 CARPETA = "proyecto_diabetes"
-PROHIBIDOS = ("proy_diabetes_dev.csv", "Proyecto.pdf", ".venv", "__pycache__", ".ipynb_checkpoints")
+# Nada de esto puede acabar en un ZIP (datos personales, entornos, cachés y entregas anteriores)
+PROHIBIDOS = ("proy_diabetes_dev.csv", "Proyecto.pdf", ".venv", "__pycache__", ".ipynb_checkpoints", "entregas/")
 
 # (patrón glob relativo a la raíz, ¿obligatorio?)
 CODIGO = [
@@ -49,6 +50,7 @@ CODIGO = [
     ("models/preprocesadores/*.joblib", True),
     ("reports/figures/*.png", True),
     ("reports/*.json", True),
+    ("reports/*.csv", True),
 ]
 
 PESOS = [
@@ -69,8 +71,8 @@ de scikit-learn (preprocesado + modelo), reentrenado con los 12 750 pacientes de
 
 | Archivo | Línea | Modelo |
 |---|---|---|
-| artifacts/proy_modelo_clasificacion.joblib | clasificacion | Votación de regresión logística y boosting, umbral 0,35 |
-| artifacts/proy_modelo_regresion.joblib | regresion | Mediana por umbrales (un boosting por cada umbral de días) |
+| artifacts/proy_modelo_clasificacion.joblib | clasificacion | Votación de regresión logística y boosting, umbral 0,34 |
+| artifacts/proy_modelo_regresion.joblib | regresion | Distribución de los días de cada paciente y su mediana |
 | artifacts/proy_modelo_clusterizacion.joblib | clusterizacion | K-means |
 
 Cada `.json` guarda la versión, las librerías y las métricas del artefacto.

@@ -49,7 +49,7 @@ def resumen_objetivo(modelo, X, y, interna: str) -> dict:
     if interna == "regresion":
         return {"media_entrenamiento": round(float(y.mean()), 4)}
     grupos, n = np.unique(modelo.predict(X), return_counts=True)
-    return {"pacientes_por_grupo": {int(g): int(c) for g, c in zip(grupos, n, strict=True)}}
+    return {"pacientes_por_grupo": {int(g): int(c) for g, c in zip(grupos, n)}}
 
 
 def entrenar(linea: str) -> Path:
