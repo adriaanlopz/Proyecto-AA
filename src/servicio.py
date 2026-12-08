@@ -1,13 +1,12 @@
 """
-UIE · Aprendizaje Automático · Curso 2026-27
-Profesor: Borja González Seoane
+Aprendizaje Automático · Servicio HTTP
 
 Servicio
 ========
 
-Plantilla de servicio HTTP para los modelos del proyecto de la asignatura.
+Servicio HTTP para los modelos del proyecto.
 
-Implementa el contrato de API común descrito en el enunciado del proyecto (`Proyecto.pdf`).
+Implementa el contrato de API común descrito en la especificación del proyecto.
 
 Para levantar el servicio, desde la raíz del repositorio:
 
@@ -36,12 +35,12 @@ DIR_ARTEFACTOS = Path(__file__).resolve().parents[1] / "artifacts"
 
 sys.path.append(str(Path(__file__).resolve().parent))
 
-# Prefijo de los archivos de artefacto. Cada equipo puede dejar el que viene por defecto y nombrar así sus artefactos, o apuntar a los suyos sin tocar el código:
+# Prefijo de los archivos de artefacto. Se puede dejar el que viene por defecto, cambiarlo para nombrar los artefactos, o apuntar a otros sin tocar el código:
 #
 #     PROY_PREFIJO_ARTEFACTOS=proy_2026_27_modelo uvicorn src.servicio:app
 PREFIJO = os.environ.get("PROY_PREFIJO_ARTEFACTOS", "proy_modelo")
 
-# Mapeo de línea de trabajo a archivo de artefacto. Las líneas cuyo artefacto no exista no se sirven, de modo que un equipo puede desplegar sólo las que tenga operativas
+# Mapeo de línea de trabajo a archivo de artefacto. Las líneas cuyo artefacto no exista no se sirven, de modo que se pueden desplegar solo las que estén operativas
 ARTEFACTOS = {
     linea: f"{PREFIJO}_{linea}.joblib"
     for linea in ("clasificacion", "regresion", "clusterizacion")
@@ -63,7 +62,7 @@ def _cargar_modelos() -> dict[str, Any]:
 MODELOS = _cargar_modelos()
 
 app = FastAPI(
-    title="Servicio Proyecto de Aprendizaje Automático - UIE",
+    title="Servicio de modelos de Aprendizaje Automático",
     version=MODELO_VERSION,
 )
 
@@ -133,7 +132,7 @@ def predecir(peticion: PeticionPrediccion) -> RespuestaPrediccion:
         raise HTTPException(
             status_code=422,
             detail=(
-                f"La línea «{peticion.linea}» no está servida por este equipo. "
+                f"La línea «{peticion.linea}» no está servida por este servicio. "
                 f"Líneas disponibles: {sorted(MODELOS.keys())}"
             ),
         )

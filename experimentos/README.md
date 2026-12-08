@@ -1,6 +1,6 @@
-# Experimentos de la entrega final
+# Experimentos de la versión final
 
-Intentos de mejora de las dos líneas que compiten (diciembre de 2026), después de que el profesor confirmara las métricas de la fase competitiva: **ROC-AUC** sobre la probabilidad en clasificación y **MAE** en regresión.
+Intentos de mejora de las dos líneas que compiten (diciembre de 2026), una vez confirmadas las métricas de selección: **ROC-AUC** sobre la probabilidad en clasificación y **MAE** en regresión.
 
 Usan las mismas particiones, semilla y preprocesado que los notebooks (`src/`). Los de CatBoost, LightGBM, XGBoost y Optuna necesitan además algunas librerías que el proyecto no usa (CatBoost, LightGBM, XGBoost y Optuna); por eso van aparte, con su propio archivo de dependencias, y la API no depende de ellas. `clasificacion_extra.py` y `regresion_cara_a_cara.py` solo usan las librerías del proyecto y se lanzan desde la raíz (ver el README principal).
 

@@ -1,6 +1,6 @@
 # Proyecto de Aprendizaje Automático: encuesta de salud y diabetes
 
-Proyecto de la asignatura de Aprendizaje Automático (UIE). A partir de la encuesta anual de salud de un consorcio de atención primaria (`proy_diabetes_dev.csv`) se abordan tres líneas de trabajo:
+Proyecto de Aprendizaje Automático. A partir de la encuesta anual de salud de un consorcio de atención primaria (`proy_diabetes_dev.csv`) se abordan tres líneas de trabajo:
 
 | Línea | Tarea | Objetivo | Estado |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Proyecto de la asignatura de Aprendizaje Automático (UIE). A partir de la encue
 | Regresión | Distribución de los días y su mediana (*gradient boosting*) | MAE (días) | 3,44 | **3,49** | 5,00 |
 | Clusterización | K-means, 5 perfiles | Estabilidad entre mitades (ARI) | **0,96** | — | — |
 
-Validación y test dan prácticamente lo mismo: los modelos **no están sobreajustados**. Cada modelo se eligió solo con validación cruzada y solo sustituye a otro si gana en al menos 20 de las 25 particiones. El test se usó al final para confirmarlo. Las métricas de clasificación y regresión son las de la fase competitiva (ROC-AUC sobre la probabilidad y MAE).
+Validación y test dan prácticamente lo mismo: los modelos **no están sobreajustados**. Cada modelo se eligió solo con validación cruzada y solo sustituye a otro si gana en al menos 20 de las 25 particiones. El test se usó al final para confirmarlo. Las métricas de clasificación y regresión son ROC-AUC sobre la probabilidad y MAE.
 
 ## Estado
 
@@ -30,21 +30,21 @@ Validación y test dan prácticamente lo mismo: los modelos **no están sobreaju
 - [x] Clasificación modelada → `notebooks/03_modelado_clasificacion.ipynb` y `src/modelado.py`
 - [x] Artefacto final reproducible → `python src/entrenar.py clasificacion` → `artifacts/`
 - [x] API común respondiendo para las tres líneas → `src/servicio.py`, con 33 pruebas en `tests/`
-- [x] ZIP de entrega con `data/processed/` y artefactos → `python src/empaquetar.py`
+- [x] ZIP del proyecto con `data/processed/` y artefactos → `python src/empaquetar.py`
 - [x] Regresión modelada y servida → `notebooks/04_modelado_regresion.ipynb` y `python src/entrenar.py regresion`
 - [x] Clusterización modelada y servida → `notebooks/05_clusterizacion.ipynb` y `python src/entrenar.py clusterizacion`
 
-**Entrega final (S15)**
+**Versión final**
 - [x] Calidad de datos: los 29 IMC por encima de 70 se tratan como error de registro (EDA, sección 2.4; decisión #28)
 - [x] Las cifras de calidad de datos se comprueban solas al final del EDA (sección 11, 14 `assert`; decisión #37)
 - [x] Clasificación revisada con los datos limpios y defensa del umbral de cribado fuera de la muestra (notebook 03, sección 7.3)
 - [x] Regresión: nuevo modelo que estima la distribución de los días y devuelve su mediana (notebook 04, secciones 5 y 6)
 - [x] Pruebas extra que no entran en los notebooks (CatBoost, LightGBM, XGBoost, Optuna y otras familias) → `experimentos/`
-- [x] ZIP de código y ZIP de pesos → `python src/empaquetar.py` (ver «Cómo reproducir»), sin el CSV original porque tiene datos personales (decisión #36). El informe y las transparencias se entregan aparte, en PDF
+- [x] ZIP de código y ZIP de pesos → `python src/empaquetar.py` (ver «Cómo reproducir»), sin el CSV original porque tiene datos personales (decisión #36). El informe y las transparencias se preparan aparte, en PDF
 
 ## Resultados: clasificación (`diabetes`)
 
-Modelo: **ensamble por voto suave** de una regresión logística con *splines* y un *gradient boosting* poco profundo. Umbral de decisión: **0,34**. En la fase competitiva esta línea se mide con el ROC-AUC de la `probabilidad`, la misma métrica con la que se ha elegido el modelo.
+Modelo: **ensamble por voto suave** de una regresión logística con *splines* y un *gradient boosting* poco profundo. Umbral de decisión: **0,34**. Esta línea se mide con el ROC-AUC de la `probabilidad`, la misma métrica con la que se ha elegido el modelo.
 
 | | CV en train¹ | Test (n = 2 550) · IC 95 % | Dummy |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Detecta 649 de los 848 diabéticos de test. Uno de cada 1,7 pacientes citados es
 
 ## Resultados: regresión (`dias_salud_fisica_mala`)
 
-Modelo: **distribución de los días de cada paciente**, que devuelve su **mediana**. Estima P(días ≤ k) de dos formas y las promedia: un clasificador de P(días > 0) con 16 regresores de cuantiles de los días positivos, y 13 clasificadores, uno por cada corte donde se amontonan las respuestas (0, 1, 2, 3, 4, 5, 7, 10, 14, 15, 20, 25 y 29). La predicción es el primer k con P(días ≤ k) ≥ 0,5. Todo con *gradient boosting*; los nulos se dejan al boosting. En la fase competitiva esta línea se mide con el MAE.
+Modelo: **distribución de los días de cada paciente**, que devuelve su **mediana**. Estima P(días ≤ k) de dos formas y las promedia: un clasificador de P(días > 0) con 16 regresores de cuantiles de los días positivos, y 13 clasificadores, uno por cada corte donde se amontonan las respuestas (0, 1, 2, 3, 4, 5, 7, 10, 14, 15, 20, 25 y 29). La predicción es el primer k con P(días ≤ k) ≥ 0,5. Todo con *gradient boosting*; los nulos se dejan al boosting. Esta línea se mide con el MAE.
 
 | | CV repetida 5 × 5 | Test (n = 2 550) · IC 95 % | Dummy mediana (0) | Dummy media |
 |---|---|---|---|---|
@@ -98,7 +98,7 @@ Proyecto/
 │   ├── preprocesamiento.py         limpieza, variables derivadas, pipelines y particiones
 │   ├── modelado.py                 catálogo de modelos, evaluación (CV, IC bootstrap) y CONFIG_FINAL
 │   ├── entrenar.py                 reentrena la configuración final y guarda el artefacto de la API
-│   ├── servicio.py                 API común (plantilla del profesor, sin modificar)
+│   ├── servicio.py                 API común (plantilla base, sin modificar)
 │   ├── empaquetar.py               genera los ZIP de código y de pesos y comprueba que no falte nada
 │   └── eda_utils.py                estilo gráfico, estadísticos y gráficos
 ├── notebooks/
@@ -162,7 +162,7 @@ python experimentos/clasificacion_extra.py
 python experimentos/regresion_cara_a_cara.py
 
 # 5. ZIP de código (con data/processed y models) y ZIP de pesos, con la misma carpeta raíz
-#    → entregas/equipo1_codigo.zip y entregas/equipo1_pesos.zip
+#    → dist/proyecto_codigo.zip y dist/proyecto_pesos.zip
 python src/empaquetar.py
 ```
 
@@ -170,7 +170,7 @@ Todo usa una semilla fija (`SEMILLA = 42`), así que el resultado es reproducibl
 
 ## API
 
-El servicio implementa el contrato común con la plantilla del profesor, sin cambios. Carga los artefactos de `artifacts/` y sirve las líneas cuyo artefacto existe; ahora mismo, las tres.
+El servicio implementa el contrato común con la plantilla base, sin cambios. Carga los artefactos de `artifacts/` y sirve las líneas cuyo artefacto existe; ahora mismo, las tres.
 
 ```bash
 uvicorn src.servicio:app --host 0.0.0.0 --port 8000
@@ -230,20 +230,20 @@ Cambiando `clasificacion` por `regresion` o `clusterizacion` en el nombre del fi
 | 20 | Configuración cerrada con CV y validada una vez en test | El artefacto final se reentrena con los 12 750 pacientes (train + test) |
 | 21 | En el PC1 el ZIP llegó sin `data/processed/` ni artefactos | `src/empaquetar.py` los incluye explícitamente y falla si falta algún bloque |
 | 22 | Regresión: el boosting con error absoluto predice 0 a todos; los modelos de la media empatan en MAE ≈ 4,26 | Para la mediana, **modelo de dos partes** (¿algún día? y ¿cuántos?) |
-| 23 | El MAE del modelo de dos partes baja al subir el umbral, pero solo por predecir más ceros (media predicha de 4,4 a 3,4 días) | **Umbral 0,5 fijo**: es el que corresponde a la mediana por definición, no se ajusta a la métrica. Revisado en la entrega final (#35): se elige por MAE, como el resto de hiperparámetros, y sale 0,7 |
-| 24 | En CV 5 × 5, dos partes gana al boosting de Poisson en MAE en 25/25 particiones (−0,58 días); Poisson gana en RMSE y R² | **Dos partes con mediana** para el PC2, por la métrica principal (MAE). Sustituido en la entrega final (#29) |
+| 23 | El MAE del modelo de dos partes baja al subir el umbral, pero solo por predecir más ceros (media predicha de 4,4 a 3,4 días) | **Umbral 0,5 fijo**: es el que corresponde a la mediana por definición, no se ajusta a la métrica. Revisado en la versión final (#35): se elige por MAE, como el resto de hiperparámetros, y sale 0,7 |
+| 24 | En CV 5 × 5, dos partes gana al boosting de Poisson en MAE en 25/25 particiones (−0,58 días); Poisson gana en RMSE y R² | **Dos partes con mediana** para el PC2, por la métrica principal (MAE). Sustituido en la versión final (#29) |
 | 25 | Clustering sin los objetivos: con 5 grupos, mejor silueta (0,184 frente a 0,162), Davies-Bouldin (1,77 frente a 2,00) y estabilidad (0,96 frente a 0,87) | **Se forman sin `diabetes` ni `dias_salud_fisica_mala`**: quedan como validación externa y la API no los exige |
 | 26 | Siluetas bajas en todo (0,15–0,24): un continuo. GMM inestable desde 3 grupos (ARI ≤ 0,59); K-means estable (0,80–0,96) | **K-means con 5 grupos**: igual de estable que con 4 (0,96), separa mejor y añade un perfil con sentido clínico (malestar psicológico) |
 | 27 | `anadir_features` exigía `ictus`, que el clustering no usa, y el modelo no podía entrenarse solo con sus columnas | Cada variable derivada se calcula solo si están sus columnas de origen |
-| 28 | **Entrega final.** 29 IMC entre 71 y 95: tienen un 31 % de diabetes (la media de la muestra) frente al 74 % de los de 50 a 70 (Fisher p = 2·10⁻⁵), menos días de mala salud y valores repetidos | **Error de registro: pasan a nulo** (`RANGO_IMC = (10, 70)`). La logística simple sube de 0,823 a 0,825 de AUC; con los datos limpios la rejilla elige `C = 3` y el umbral queda en 0,34 |
+| 28 | **Versión final.** 29 IMC entre 71 y 95: tienen un 31 % de diabetes (la media de la muestra) frente al 74 % de los de 50 a 70 (Fisher p = 2·10⁻⁵), menos días de mala salud y valores repetidos | **Error de registro: pasan a nulo** (`RANGO_IMC = (10, 70)`). La logística simple sube de 0,823 a 0,825 de AUC; con los datos limpios la rejilla elige `C = 3` y el umbral queda en 0,34 |
 | 29 | El modelo de dos partes predice como si el paciente seguro que tuviera algún día cuando P(días > 0) ≥ 0,5: no es la mediana del paciente | **Distribución de días** (`md.DistribucionDias`), que devuelve la mediana de verdad: MAE 3,44 en CV 5 × 5, gana al de dos partes en 25/25 particiones con el umbral del PC2 (−0,26 días) y en 24/25 con su mejor umbral, 0,7 (−0,11) |
 | 30 | Imputar los nulos o dejárselos al boosting (que aprende hacia qué lado mandarlos) | **Nulos al boosting** en regresión: MAE 3,430 frente a 3,444 con los mismos hiperparámetros |
-| 31 | El profesor confirma las métricas de la fase competitiva: ROC-AUC sobre la `probabilidad` y MAE en test | Coinciden con las de selección; no cambia ningún modelo. El umbral se defiende aparte (#19) |
+| 31 | Se confirman las métricas de selección: ROC-AUC sobre la `probabilidad` y MAE en test | Coinciden con las de selección; no cambia ningún modelo. El umbral se defiende aparte (#19) |
 | 32 | Más modelos de clasificación en `experimentos/clasificacion_extra.py` (CV 5 × 5): extremadamente aleatorios, red neuronal, logística con interacciones, boosting monótono o con nulos nativos, otros pesos y un tercer modelo | Ninguno mejora el ensamble en más de 0,001 de AUC. El que más sube es añadir una logística con interacciones como tercer modelo (+0,0008, mejor en 22 de 25 particiones), a cambio de 210 columnas más: **se mantiene el ensamble de dos** |
 | 33 | Al limpiar el IMC, K-means devuelve los mismos grupos (99,6 % de pacientes en el mismo) pero con otra numeración | Los nombres se asignan por reglas sobre el perfil, no por el número (notebook 05) |
-| 34 | `src/empaquetar.py` exigía la carpeta `ejemplos/`, renombrada a `ejemplos_api/`, y fallaba | Arreglado. Un solo comando genera los dos ZIP que pide la entrega (código y pesos), con la misma carpeta raíz y un LEEME en el de pesos |
+| 34 | `src/empaquetar.py` exigía la carpeta `ejemplos/`, renombrada a `ejemplos_api/`, y fallaba | Arreglado. Un solo comando genera los dos ZIP del proyecto (código y pesos), con la misma carpeta raíz y un LEEME en el de pesos |
 | 35 | **Misma métrica en la validación cruzada y en la elección del modelo.** Revisado paso a paso: la búsqueda del boosting de Poisson elegía por RMSE y el umbral del modelo de dos partes se fijaba en 0,5 sin mirar el MAE. Además, sklearn activa sola la parada temprana del boosting con más de 10 000 filas: no pasaba en los pliegues (8 160 filas) pero sí al entrenar el modelo final, que apartaba un 10 % de los datos y decidía el número de árboles con la log-loss, así que no era el modelo validado | Todo se elige con **ROC-AUC** en clasificación y **MAE** en regresión: el Poisson y el umbral de dos partes (0,7) por MAE, y la recalibración primero por ROC-AUC. `early_stopping=False` en todos los boosting y dos pruebas que lo comprueban en los artefactos. La validación cruzada y los modelos elegidos no cambian; en test, ROC-AUC 0,826 y MAE 3,49 |
-| 36 | El CSV original tiene datos personales (DNI, nombre, teléfono, historia clínica…) y el profesor ya lo tiene | **No va en ningún ZIP.** `src/empaquetar.py` falla si se cuela (también un entorno virtual o una caché) y las pruebas que lo leen se saltan si no está |
+| 36 | El CSV original tiene datos personales (DNI, nombre, teléfono, historia clínica…) y ya lo tiene quien lo proporcionó | **No va en ningún ZIP.** `src/empaquetar.py` falla si se cuela (también un entorno virtual o una caché) y las pruebas que lo leen se saltan si no está |
 | 37 | Con el texto tal y como viene hay 82 filas repetidas, pero al unificar las codificaciones (`si` y `True` ya cuentan igual) salen 140 (1,1 %; 264 filas implicadas). Casi todas son de pacientes sanos: 3 % de diabetes y unos 0 días de mala salud, frente al 33 % y 5 días de la muestra | **Se conservan**: es la respuesta más corriente de la encuesta y dos pacientes pueden contestar igual. Las cifras de calidad de datos se comprueban con 14 `assert` al final del EDA (sección 11) |
 | 38 | Se probaron CatBoost, LightGBM, XGBoost y Optuna, y en regresión una mediana por umbrales (un boosting para cada día). Con los datos limpios y las mismas 25 particiones de la CV, la distribución de los días gana a esa mediana en 24 de 25 (MAE 3,439 frente a 3,480). En clasificación ninguna alternativa pasa la regla del 80 % | **Se mantienen el ensamble y la distribución de los días** (`experimentos/`, `regresion_cara_a_cara.py`) |
 
@@ -252,6 +252,6 @@ Cambiando `clasificacion` por `regresion` o `clusterizacion` en el nombre del fi
 - La prevalencia de diabetes (33 %) es artificial por el remuestreo: no admite lecturas epidemiológicas y las probabilidades del clasificador no son poblacionales. Para el uso real habría que corregir el *prior*; el umbral se traslada con él y sigue citando a los mismos pacientes (notebook 03, sección 7.3).
 - Todos los datos son autorreportados (sesgo de recuerdo, deseabilidad social, redondeo de días). Los cuatro tipos de modelo se quedan en ROC-AUC ≈ 0,82–0,83: el techo parece estar en la información disponible, no en el algoritmo.
 - Diseño transversal: las asociaciones no son causales (p. ej. la mala salud percibida es en parte consecuencia de la diabetes).
-- El servicio usa la plantilla del profesor (`servicio.py`) sin cambios y cumple el contrato del enunciado (apartado 4.1): recibe todas las columnas originales, sin preprocesar y con los vacíos como `null`.
+- El servicio usa la plantilla base (`servicio.py`) sin cambios y cumple el contrato de la API (apartado 4.1 de la especificación): recibe todas las columnas originales, sin preprocesar y con los vacíos como `null`.
 - Un IMC real por encima de 70 se trataría como si faltara (#28). En estos datos ninguno era creíble; si el consorcio tuviera casos reales, habría que revisar el límite.
 - Regresión: lo que devuelve la API es la mediana de cada paciente, que es lo que mide el MAE. Para estimar días totales (planificación) hay que sumar la media esperada (`DistribucionDias.media`), no las medianas.
