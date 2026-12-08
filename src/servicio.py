@@ -1,5 +1,6 @@
 """
-Servicio de predicción del proyecto de aprendizaje automático.
+UIE · Aprendizaje Automático · Curso 2026-27
+Profesor: Borja González Seoane
 
 Servicio
 ========
@@ -62,7 +63,7 @@ def _cargar_modelos() -> dict[str, Any]:
 MODELOS = _cargar_modelos()
 
 app = FastAPI(
-    title="Servicio de predicción - Proyecto de aprendizaje automático",
+    title="Servicio Proyecto de Aprendizaje Automático - UIE",
     version=MODELO_VERSION,
 )
 
