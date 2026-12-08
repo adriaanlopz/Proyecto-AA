@@ -7,7 +7,7 @@ venv/
 .DS_Store
 Thumbs.db
 
-# ZIP de entrega generados por src/empaquetar.py
+# ZIP de distribución generados por src/empaquetar.py
 entregas/
 
 # Datos y material del Campus: se quedan solo en local (el repositorio es público)

@@ -1,9 +1,9 @@
-"""Genera los dos ZIP de la entrega final: el código fuente y los pesos de los modelos.
+"""Genera los dos ZIP de la versión final: el código fuente y los pesos de los modelos.
 
 Uso, desde la raíz del repositorio:
 
-    python src/empaquetar.py                    # → entregas/equipo1_codigo.zip y equipo1_pesos.zip
-    python src/empaquetar.py --nombre PC2       # → entregas/PC2_codigo.zip y PC2_pesos.zip
+    python src/empaquetar.py                    # → entregas/proyecto_codigo.zip y proyecto_pesos.zip
+    python src/empaquetar.py --nombre demo      # → entregas/demo_codigo.zip y demo_pesos.zip
 
 El enunciado pide el código y los pesos en dos archivos separados. Los dos comparten la
 carpeta raíz `proyecto_diabetes/`, así que al descomprimir uno encima del otro queda el
@@ -15,7 +15,7 @@ proyecto completo.
   (`preprocesamiento.py` y `modelado.py`), `requirements.txt` y las peticiones de ejemplo.
 
 El CSV original (`proy_diabetes_dev.csv`) no entra en ningún ZIP: contiene datos personales
-y el profesor ya lo tiene. Para volver a ejecutar el notebook 02 basta con copiarlo en la raíz.
+y no hace falta incluirlo. Para volver a ejecutar el notebook 02 basta con copiarlo en la raíz.
 
 En el PC1 el ZIP llegó sin `data/processed/` ni los artefactos. Por eso el script incluye cada
 bloque de forma explícita y **falla** si falta alguno.
@@ -153,7 +153,7 @@ def empaquetar(nombre: str) -> tuple[Path, Path]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--nombre", default="equipo1", help="prefijo de los ZIP (sin extensión)")
+    parser.add_argument("--nombre", default="proyecto", help="prefijo de los ZIP (sin extensión)")
     empaquetar(parser.parse_args().nombre)
 
 
