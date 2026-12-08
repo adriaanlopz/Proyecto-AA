@@ -45,49 +45,49 @@
   },
   "test": {
     "ROC-AUC": {
-      "valor": 0.826,
-      "IC inf.": 0.809,
-      "IC sup.": 0.8417
+      "valor": 0.8266,
+      "IC inf.": 0.8099,
+      "IC sup.": 0.8423
     },
     "PR-AUC": {
-      "valor": 0.6826,
-      "IC inf.": 0.6464,
-      "IC sup.": 0.7177
+      "valor": 0.6845,
+      "IC inf.": 0.6483,
+      "IC sup.": 0.7193
     },
     "Brier": {
-      "valor": 0.158,
-      "IC inf.": 0.1502,
-      "IC sup.": 0.1656
+      "valor": 0.1578,
+      "IC inf.": 0.1499,
+      "IC sup.": 0.1654
     },
     "Log-loss": {
-      "valor": 0.4738,
-      "IC inf.": 0.4543,
-      "IC sup.": 0.4934
+      "valor": 0.4729,
+      "IC inf.": 0.4534,
+      "IC sup.": 0.4927
     },
     "Sensibilidad": {
-      "valor": 0.7594,
-      "IC inf.": 0.7274,
-      "IC sup.": 0.7893
+      "valor": 0.7547,
+      "IC inf.": 0.7243,
+      "IC sup.": 0.7843
     },
     "Especificidad": {
-      "valor": 0.7262,
-      "IC inf.": 0.7045,
-      "IC sup.": 0.7457
+      "valor": 0.7274,
+      "IC inf.": 0.7067,
+      "IC sup.": 0.7473
     },
     "Precisión (VPP)": {
-      "valor": 0.5802,
-      "IC inf.": 0.5493,
-      "IC sup.": 0.6079
+      "valor": 0.5797,
+      "IC inf.": 0.5497,
+      "IC sup.": 0.6073
     },
     "F1": {
-      "valor": 0.6578,
-      "IC inf.": 0.6322,
-      "IC sup.": 0.683
+      "valor": 0.6557,
+      "IC inf.": 0.6301,
+      "IC sup.": 0.6806
     },
     "Exactitud": {
-      "valor": 0.7373,
-      "IC inf.": 0.72,
-      "IC sup.": 0.7533
+      "valor": 0.7365,
+      "IC inf.": 0.7188,
+      "IC sup.": 0.7529
     }
   },
   "objetivo_cruzado": [

@@ -12,8 +12,8 @@ Proyecto de la asignatura de Aprendizaje Automático (UIE). A partir de la encue
 
 | Línea | Modelo final | Métrica | Validación cruzada 5 × 5 | Test | Referencia (Dummy) |
 |---|---|---|---|---|---|
-| Clasificación | Ensamble: logística con *splines* + *gradient boosting*, umbral 0,35 | ROC-AUC | 0,828 | **0,826** | 0,500 |
-| Regresión | Mediana por umbrales (*gradient boosting*) | MAE (días) | 3,48 | **3,54** | 5,00 |
+| Clasificación | Ensamble: logística con *splines* + *gradient boosting*, umbral 0,35 | ROC-AUC | 0,828 | **0,827** | 0,500 |
+| Regresión | Mediana por umbrales (*gradient boosting*) | MAE (días) | 3,48 | **3,51** | 5,00 |
 | Clusterización | K-means, 5 perfiles | Estabilidad entre mitades (ARI) | **0,85** | — | — |
 
 Validación y test dan prácticamente lo mismo: los modelos **no están sobreajustados**. Cada modelo se eligió solo con validación cruzada y solo sustituye a otro si gana en al menos 20 de las 25 particiones. El test se usó al final para confirmarlo. Las métricas de clasificación y regresión son las de la fase competitiva (ROC-AUC sobre la probabilidad y MAE).
@@ -35,7 +35,7 @@ Validación y test dan prácticamente lo mismo: los modelos **no están sobreaju
 - [x] Clusterización modelada y servida → `notebooks/05_clusterizacion.ipynb` y `python src/entrenar.py clusterizacion`
 
 **Entrega final (S15)**
-- [x] Regresión mejorada con la mediana por umbrales: MAE en test de 3,72 a 3,54 (decisión #28)
+- [x] Regresión mejorada con la mediana por umbrales: MAE en test de 3,72 a 3,51 (decisiones #28 y #30)
 - [x] Clasificación revisada con CatBoost, LightGBM, XGBoost y Optuna: ninguno supera al ensamble (decisión #29) → `experimentos/`
 - [x] Los 5 notebooks ejecutados de principio a fin con Python 3.12; el EDA termina con 10 comprobaciones automáticas
 - [x] Dos ZIP de entrega, código y pesos, probados en una carpeta limpia con un entorno nuevo
@@ -47,15 +47,15 @@ Modelo: **ensamble por voto suave** de una regresión logística con *splines* y
 
 | | CV en train¹ | Test (n = 2 550) · IC 95 % | Dummy |
 |---|---|---|---|
-| ROC-AUC | 0,828 | **0,826** [0,809–0,842] | 0,500 |
-| PR-AUC | 0,680 | 0,683 [0,646–0,718] | 0,333 |
-| Brier | 0,157 | 0,158 [0,150–0,166] | 0,222 |
-| Sensibilidad (umbral 0,35) | 0,773 | **0,759** [0,727–0,789] | 0 |
-| Especificidad (umbral 0,35) | 0,729 | 0,726 [0,705–0,746] | 1 |
+| ROC-AUC | 0,828 | **0,827** [0,810–0,842] | 0,500 |
+| PR-AUC | 0,680 | 0,684 [0,648–0,719] | 0,333 |
+| Brier | 0,157 | 0,158 [0,150–0,165] | 0,222 |
+| Sensibilidad (umbral 0,35) | 0,773 | **0,755** [0,724–0,784] | 0 |
+| Especificidad (umbral 0,35) | 0,729 | 0,727 [0,707–0,747] | 1 |
 
 ¹ ROC-AUC, PR-AUC y Brier: media de la CV repetida 5 × 5. Sensibilidad y especificidad: predicciones fuera de pliegue de la CV de 5 pliegues, con las que se eligió el umbral.
 
-Detecta 644 de los 848 diabéticos de test. Uno de cada 1,7 pacientes citados es diabético, frente a uno de cada 3 si se citara al azar. Las variables más influyentes son salud percibida, IMC, edad, hipertensión y colesterol. Detalle completo y figuras 21–28 en el notebook 03.
+Detecta 640 de los 848 diabéticos de test. Uno de cada 1,7 pacientes citados es diabético, frente a uno de cada 3 si se citara al azar. Las variables más influyentes son salud percibida, IMC, edad, hipertensión y colesterol. Detalle completo y figuras 21–28 en el notebook 03.
 
 ## Resultados: regresión (`dias_salud_fisica_mala`)
 
@@ -63,11 +63,11 @@ Modelo: **mediana por umbrales**. Para cada umbral t = 0, 1, …, 29 un *gradien
 
 | | CV repetida 5 × 5 | Test (n = 2 550) · IC 95 % | Dummy mediana (0) | Dummy media |
 |---|---|---|---|---|
-| MAE (días) | 3,48 | **3,54** [3,25–3,81] | 5,00 | 6,86 |
-| RMSE (días) | 7,67 | 7,87 [7,42–8,31] | 10,69 | 9,45 |
-| R² | 0,34 | 0,31 [0,24–0,38] | −0,28 | 0,00 |
+| MAE (días) | 3,48 | **3,51** [3,24–3,77] | 5,00 | 6,86 |
+| RMSE (días) | 7,67 | 7,79 [7,34–8,21] | 10,69 | 9,45 |
+| R² | 0,34 | 0,32 [0,26–0,39] | −0,28 | 0,00 |
 
-Mejora un 29 % el MAE de la mejor referencia. Las variables que más pesan son la salud percibida, los días de mala salud mental y la dificultad para caminar. Detalle completo y figuras 29–31 en el notebook 04.
+Mejora un 30 % el MAE de la mejor referencia. Las variables que más pesan son la salud percibida, los días de mala salud mental y la dificultad para caminar. Detalle completo y figuras 29–31 en el notebook 04.
 
 **Evolución del modelo.** En el punto de control 2 se servía un modelo de **dos partes** (¿tendrá algún día malo? y, si es probable, la mediana de sus días): MAE 3,70 en CV y 3,72 en test. Ese modelo predice la mediana de los días **positivos**, pero lo que minimiza el MAE es la mediana de **toda** la distribución, ceros incluidos. La mediana por umbrales la estima directamente y gana en las 25 particiones de la CV 5 × 5 (−0,22 días). Casi toda la mejora está en los pacientes con 0 días, cuyo error baja a la mitad. El precio: predice el día típico de cada paciente, no el total esperado, así que la media predicha (3,3 días) queda por debajo de la real (5,0). Para estimar la carga total de una población sería mejor el modelo de la media (boosting de Poisson, parámetros en `reports/metricas_regresion.json`). Los intentos descartados están en [`experimentos/`](experimentos/README.md).
 
@@ -220,6 +220,7 @@ Cambiando `clasificacion` por `regresion` o `clusterizacion` en el nombre del fi
 | 27 | `anadir_features` exigía `ictus`, que el clustering no usa, y el modelo no podía entrenarse solo con sus columnas | Cada variable derivada se calcula solo si están sus columnas de origen |
 | 28 | El profesor confirma la métrica de regresión: MAE en test. El modelo de dos partes predice la mediana de los días positivos, no la de toda la distribución; ajustar sus hiperparámetros (60 combinaciones) no lo arregla (3,685 frente a 3,688) | **Mediana por umbrales** (un clasificador por umbral y la mediana de la distribución): gana en 25/25 particiones (−0,22 días); test 3,54 frente a 3,72 |
 | 29 | Clasificación: CatBoost, LightGBM, XGBoost, sus combinaciones y Optuna se quedan en ROC-AUC 0,8276 frente a 0,8275; ninguna gana en el 80 % de las particiones | **Se mantiene el ensamble** de la decisión #17: el techo está en los datos, como en la literatura con BRFSS (0,82–0,83) |
+| 30 | Los *gradient boosting* de sklearn activan la parada temprana solo con más de 10 000 filas: estaba apagada en la validación cruzada (8 160 filas por pliegue) y encendida al entrenar con train completo y en el artefacto final (unas 108 iteraciones de 300 en regresión) | **`early_stopping=False`** en todos los *boosting*: el modelo que se sirve es el mismo que se validó. La CV no cambia; en test, ROC-AUC 0,827 y MAE 3,51 (antes 0,826 y 3,54) |
 
 ## Limitaciones conocidas
 
@@ -227,4 +228,4 @@ Cambiando `clasificacion` por `regresion` o `clusterizacion` en el nombre del fi
 - Todos los datos son autorreportados (sesgo de recuerdo, deseabilidad social, redondeo de días). Todos los modelos probados, CatBoost, LightGBM y XGBoost incluidos, se quedan en ROC-AUC ≈ 0,82–0,83, el mismo rango que publica la literatura con estos datos: el techo está en la información disponible, no en el algoritmo.
 - Diseño transversal: las asociaciones no son causales (p. ej. la mala salud percibida es en parte consecuencia de la diabetes).
 - El servicio usa la plantilla del profesor (`servicio.py`) sin cambios y cumple el contrato del enunciado (apartado 4.1): recibe todas las columnas originales, sin preprocesar y con los vacíos como `null`. El profesor confirmó (03/12/2026) que la fase competitiva mide la ROC-AUC sobre la `probabilidad` y el MAE de la regresión; el umbral de clasificación no afecta al ranking y se justifica en la defensa.
-- La regresión predice la mediana de cada paciente, no su media: la suma de las predicciones subestima el total de días de una población (3,3 frente a 5,0 de media).
+- La regresión predice la mediana de cada paciente, no su media: la suma de las predicciones subestima el total de días de una población (3,4 frente a 5,0 de media en test).
