@@ -4,7 +4,7 @@ El módulo separa dos tipos de transformaciones:
 
 1. **Limpieza determinista** (`limpiar`, `anadir_features`): no aprende nada de los
    datos, por lo que se puede aplicar igual al conjunto de desarrollo, a la partición
-   oculta a quien evalúa o a una petición de la API.
+   oculta del profesor o a una petición de la API.
 2. **Transformaciones ajustadas** (`construir_preprocesador`): imputación y escalado.
    Se ajustan *solo* sobre el conjunto de entrenamiento para evitar fuga de información
    y se guardan como artefacto (`joblib`) junto al modelo.

@@ -1,11 +1,11 @@
-"""Genera los dos ZIP del proyecto: el código fuente y los pesos de los modelos.
+"""Genera los dos ZIP de la entrega final: el código fuente y los pesos de los modelos.
 
 Uso, desde la raíz del repositorio:
 
-    python src/empaquetar.py                    # → dist/proyecto_codigo.zip y proyecto_pesos.zip
-    python src/empaquetar.py --nombre demo      # → dist/demo_codigo.zip y demo_pesos.zip
+    python src/empaquetar.py                    # → entregas/equipo1_codigo.zip y equipo1_pesos.zip
+    python src/empaquetar.py --nombre PC2       # → entregas/PC2_codigo.zip y PC2_pesos.zip
 
-El código y los pesos se generan en dos archivos separados. Los dos comparten la
+El enunciado pide el código y los pesos en dos archivos separados. Los dos comparten la
 carpeta raíz `proyecto_diabetes/`, así que al descomprimir uno encima del otro queda el
 proyecto completo.
 
@@ -15,7 +15,7 @@ proyecto completo.
   (`preprocesamiento.py` y `modelado.py`), `requirements.txt` y las peticiones de ejemplo.
 
 El CSV original (`proy_diabetes_dev.csv`) no entra en ningún ZIP: contiene datos personales
-y ya lo tiene quien lo proporcionó. Para volver a ejecutar el notebook 02 basta con copiarlo en la raíz.
+y el profesor ya lo tiene. Para volver a ejecutar el notebook 02 basta con copiarlo en la raíz.
 
 En el PC1 el ZIP llegó sin `data/processed/` ni los artefactos. Por eso el script incluye cada
 bloque de forma explícita y **falla** si falta alguno.
@@ -28,10 +28,10 @@ import zipfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-DESTINO = RAIZ / "dist"
+DESTINO = RAIZ / "entregas"
 CARPETA = "proyecto_diabetes"
-# Nada de esto puede acabar en un ZIP (datos personales, entornos, cachés y paquetes anteriores)
-PROHIBIDOS = ("proy_diabetes_dev.csv", "Proyecto.pdf", ".venv", "__pycache__", ".ipynb_checkpoints", "dist/")
+# Nada de esto puede acabar en un ZIP (datos personales, entornos, cachés y entregas anteriores)
+PROHIBIDOS = ("proy_diabetes_dev.csv", "Proyecto.pdf", ".venv", "__pycache__", ".ipynb_checkpoints", "entregas/")
 
 # (patrón glob relativo a la raíz, ¿obligatorio?)
 CODIGO = [
@@ -64,7 +64,7 @@ PESOS = [
     ("ejemplos_api/*.json", True),
 ]
 
-LEEME_PESOS = """# Pesos de los modelos finales
+LEEME_PESOS = """# Pesos de los modelos finales (Equipo 1)
 
 Artefactos que sirve la API común, uno por línea de trabajo. Cada uno es un Pipeline completo
 de scikit-learn (preprocesado + modelo), reentrenado con los 12 750 pacientes de desarrollo.
@@ -109,7 +109,7 @@ def recopilar(contenido: list[tuple[str, bool]], nombre_bloque: str) -> list[Pat
     archivos = list(dict.fromkeys(archivos))
     for archivo in archivos:
         if any(p in archivo.relative_to(RAIZ).as_posix() for p in PROHIBIDOS):
-            raise SystemExit(f"ERROR: {archivo.relative_to(RAIZ)} no puede ir en el paquete")
+            raise SystemExit(f"ERROR: {archivo.relative_to(RAIZ)} no puede ir en la entrega")
     return archivos
 
 
@@ -155,7 +155,7 @@ def empaquetar(nombre: str) -> tuple[Path, Path]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--nombre", default="proyecto", help="prefijo de los ZIP (sin extensión)")
+    parser.add_argument("--nombre", default="equipo1", help="prefijo de los ZIP (sin extensión)")
     empaquetar(parser.parse_args().nombre)
 
 
